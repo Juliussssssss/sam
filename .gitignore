@@ -39,3 +39,7 @@ lerna-debug.log*
 .env.local
 .env.*.local
 !.env.example
+
+# Prisma
+/generated/prisma
+prisma/migrations/*.sql~
