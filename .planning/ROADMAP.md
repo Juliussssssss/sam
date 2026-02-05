@@ -1,0 +1,159 @@
+# Roadmap: SAM Auth Backend
+
+## Overview
+
+The SAM Auth Backend ships in six sequential phases. Phases 1-2 lay the technical foundation: project scaffolding, core security primitives (JWT, bcrypt), and cross-cutting services (rate limiting, email, error handling). Phases 3-5 each deliver one complete user-facing auth flow -- registration with verification, login with session management, and password reset -- building on that foundation. Phase 6 closes the loop with unit tests and coverage validation across every service built in the prior phases.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Foundation** - Project scaffolding, database, JWT service, and password service
+- [ ] **Phase 2: Infrastructure** - Rate limiting, email delivery, and error handling services
+- [ ] **Phase 3: Registration** - End-to-end signup with email verification
+- [ ] **Phase 4: Login & Session** - Login, token refresh, and logout flows
+- [ ] **Phase 5: Password Reset** - Full forgot-password flow with session invalidation
+- [ ] **Phase 6: Testing** - Unit tests and 80% coverage across all auth modules
+
+## Phase Details
+
+---
+
+### Phase 1: Foundation
+
+**Goal:** The project builds and runs locally; the core security primitives (JWT token lifecycle, password hashing) are operational and available for auth endpoints to consume.
+
+**Depends on:** Nothing (first phase)
+
+**Requirements:** FOUND-01, FOUND-02, FOUND-03, FOUND-04, FOUND-05, FOUND-06, FOUND-07, JWT-01, JWT-02, JWT-03, JWT-04, JWT-05, JWT-06, PWD-01, PWD-02, PWD-03
+
+**Success Criteria** (what must be TRUE):
+  1. Project compiles and starts cleanly via standard npm scripts
+  2. `docker compose up` brings PostgreSQL and Redis online and the application connects to both without manual intervention
+  3. Database migrations run successfully and seed data populates dev tables
+  4. Access and refresh tokens can be generated, validated, rotated, and reuse-detected programmatically via the JWT service
+  5. Passwords are hashed at bcrypt cost 12, compared with timing-safe semantics, and strength rules are enforced
+
+**Plans:** TBD
+
+---
+
+### Phase 2: Infrastructure
+
+**Goal:** Cross-cutting services -- rate limiting, email delivery, and structured error handling -- are built, tested in isolation, and ready for auth endpoints to wire in.
+
+**Depends on:** Phase 1
+
+**Requirements:** RATE-01, RATE-02, RATE-03, EMAIL-01, EMAIL-02, EMAIL-03, EMAIL-04, EMAIL-05, EMAIL-06, EMAIL-07, ERR-01, ERR-02, ERR-03, ERR-04, ERR-05
+
+**Success Criteria** (what must be TRUE):
+  1. Any endpoint can be decorated with rate limiting; Redis enforces the configured window and count
+  2. Rate-limited responses include standard headers showing remaining attempts and reset time
+  3. Sending any email template completes asynchronously without blocking the HTTP response
+  4. All unhandled exceptions return a consistent structured error response; passwords and tokens never appear in logs
+  5. Structured logs are emitted for every error with sufficient context to diagnose without exposing sensitive data
+
+**Plans:** TBD
+
+---
+
+### Phase 3: Registration
+
+**Goal:** A brand-new user can sign up, receive a verification code by email, enter that code, and walk away with a valid authenticated session -- the first complete end-to-end auth flow.
+
+**Depends on:** Phase 1, Phase 2
+
+**Requirements:** REG-01, REG-02, REG-03, REG-04, REG-05, REG-06, REG-07, REG-08, VERIFY-01, VERIFY-02, VERIFY-03, VERIFY-04, VERIFY-05, VERIFY-06
+
+**Success Criteria** (what must be TRUE):
+  1. User submits valid registration data (email, phone, password, birthdate) and receives a 201 confirmation without tokens
+  2. Duplicate email or phone returns 409; no response reveals which specific field collided
+  3. A user under 18 is rejected at registration before any data is persisted
+  4. A 6-digit verification code arrives in a Ukrainian-language email within seconds of a successful registration
+  5. Entering the correct code returns valid access and refresh tokens and marks the account as verified
+  6. After 5 consecutive wrong codes the verification endpoint rejects further attempts; requesting a new code resets the counter and invalidates prior codes
+
+**Plans:** TBD
+
+---
+
+### Phase 4: Login & Session
+
+**Goal:** An existing verified user can log in, keep their session alive across app restarts via token refresh, and log out cleanly -- with brute-force attempts properly throttled and no information leaked about account existence.
+
+**Depends on:** Phase 3
+
+**Requirements:** LOGIN-01, LOGIN-02, LOGIN-03, LOGIN-04, LOGIN-05, LOGIN-06, LOGIN-07, LOGOUT-01, LOGOUT-02, REFRESH-01, REFRESH-02, REFRESH-03, REFRESH-04
+
+**Success Criteria** (what must be TRUE):
+  1. A verified user logs in with correct email and password and receives access and refresh tokens along with user info
+  2. An unverified user or a non-existent email both receive the same generic error -- no enumeration is possible
+  3. After 5 failed login attempts within 15 minutes the account is temporarily locked; the error message reflects this without revealing the attempt count
+  4. A valid refresh token yields a new token pair and the old refresh token is immediately invalidated; reusing the old token is rejected
+  5. Logging out revokes the refresh token; any subsequent request using that token returns 401
+
+**Plans:** TBD
+
+---
+
+### Phase 5: Password Reset
+
+**Goal:** A user who has lost their password can recover access securely -- receiving a one-time code, setting a new password, having all prior sessions destroyed, and being automatically logged back in.
+
+**Depends on:** Phase 3, Phase 2
+
+**Requirements:** RESET-01, RESET-02, RESET-03, RESET-04, RESET-05, RESET-06, RESET-07, RESET-08, RESET-09, RESET-10
+
+**Success Criteria** (what must be TRUE):
+  1. Requesting a password reset returns the same success response whether or not the email exists in the system
+  2. A 6-digit reset code arrives via Ukrainian-language email within seconds of the request
+  3. Submitting the correct reset code returns a one-time reset token; the token is valid for one hour and single use only
+  4. Setting a new password with the reset token succeeds; attempting to reuse that token fails
+  5. After a successful password change all existing refresh tokens are revoked and the user is automatically logged in with a fresh token pair; a confirmation email is sent
+
+**Plans:** TBD
+
+---
+
+### Phase 6: Testing
+
+**Goal:** Every auth service and controller built in Phases 1-5 has unit-test coverage; the suite meets the 80% threshold and runs automatically in CI.
+
+**Depends on:** Phases 1-5
+
+**Requirements:** TEST-01, TEST-02, TEST-03, TEST-04, TEST-05, TEST-06
+
+**Success Criteria** (what must be TRUE):
+  1. Unit tests for AuthService cover token generation, validation, rotation, and reuse detection -- all pass
+  2. Unit tests for PasswordService cover hashing, timing-safe comparison, and strength validation -- all pass
+  3. Unit tests for all auth controllers cover happy paths and error/edge cases -- all pass
+  4. The coverage report shows 80% or above across all auth modules
+  5. The test suite runs automatically on every commit via CI/CD and blocks on failure
+
+**Plans:** TBD
+
+---
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation | 0/TBD | Not started | - |
+| 2. Infrastructure | 0/TBD | Not started | - |
+| 3. Registration | 0/TBD | Not started | - |
+| 4. Login & Session | 0/TBD | Not started | - |
+| 5. Password Reset | 0/TBD | Not started | - |
+| 6. Testing | 0/TBD | Not started | - |
+
+---
+
+**Coverage:** 74/74 v1 requirements mapped. Zero orphans.
+
+*Roadmap created: 2026-02-05*
