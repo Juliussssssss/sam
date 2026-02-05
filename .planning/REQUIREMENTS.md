@@ -1,0 +1,248 @@
+# Requirements: SAM Auth Backend
+
+**Defined:** 2025-02-05
+**Core Value:** Users can securely authenticate and maintain sessions to access their rehabilitation program
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Foundation
+
+- [ ] **FOUND-01**: NestJS project initialized with TypeScript configuration
+- [ ] **FOUND-02**: ESLint + Prettier configured with consistent rules
+- [ ] **FOUND-03**: Environment variables managed via .env with .env.example template
+- [ ] **FOUND-04**: Docker Compose runs PostgreSQL and Redis for local development
+- [ ] **FOUND-05**: Prisma ORM configured with database connection pooling
+- [ ] **FOUND-06**: Database migrations created for all auth tables
+- [ ] **FOUND-07**: Seed data available for development
+
+### JWT Service
+
+- [ ] **JWT-01**: Access tokens generated with RS256 signing
+- [ ] **JWT-02**: Access tokens validated with proper error handling
+- [ ] **JWT-03**: Refresh tokens generated and stored in database
+- [ ] **JWT-04**: Refresh token rotation implemented (new pair on refresh)
+- [ ] **JWT-05**: Token reuse detection revokes all user tokens on suspicious activity
+- [ ] **JWT-06**: Auth middleware validates tokens on protected routes
+
+### Password Service
+
+- [ ] **PWD-01**: Passwords hashed with bcrypt (cost factor 12)
+- [ ] **PWD-02**: Password comparison handles timing-safe comparison
+- [ ] **PWD-03**: Password strength validation enforced (min length, complexity)
+
+### Registration
+
+- [ ] **REG-01**: User can register with email, phone, password, and birthdate
+- [ ] **REG-02**: Registration validates all input fields (DTO validation)
+- [ ] **REG-03**: Registration rejects duplicate email addresses (409)
+- [ ] **REG-04**: Registration rejects duplicate phone numbers (409)
+- [ ] **REG-05**: Registration enforces minimum age (18+)
+- [ ] **REG-06**: Registration rate limited (3/hour per IP)
+- [ ] **REG-07**: 6-digit verification code generated and stored on registration
+- [ ] **REG-08**: Verification email sent after successful registration
+
+### Email Verification
+
+- [ ] **VERIFY-01**: User can verify email with 6-digit code
+- [ ] **VERIFY-02**: Verification code expires after 15 minutes
+- [ ] **VERIFY-03**: Verification fails after 5 incorrect attempts
+- [ ] **VERIFY-04**: Successful verification marks user as verified and returns JWT tokens
+- [ ] **VERIFY-05**: User can request new verification code (invalidates old codes)
+- [ ] **VERIFY-06**: Resend verification rate limited (3/hour per email, 60s between requests)
+
+### Login
+
+- [ ] **LOGIN-01**: User can login with email and password
+- [ ] **LOGIN-02**: Login requires email verification
+- [ ] **LOGIN-03**: Login returns user info and JWT tokens
+- [ ] **LOGIN-04**: Failed login attempts tracked (max 5 per 15 minutes)
+- [ ] **LOGIN-05**: Account temporarily locked after 5 failed attempts
+- [ ] **LOGIN-06**: Login errors don't reveal whether email exists (generic message)
+- [ ] **LOGIN-07**: "Remember me" option extends refresh token expiry (30 days vs 7 days)
+
+### Logout
+
+- [ ] **LOGOUT-01**: User can logout (revokes refresh token)
+- [ ] **LOGOUT-02**: Revoked tokens rejected on subsequent requests
+
+### Token Refresh
+
+- [ ] **REFRESH-01**: User can refresh tokens with valid refresh token
+- [ ] **REFRESH-02**: Old refresh token invalidated after rotation
+- [ ] **REFRESH-03**: Expired refresh tokens return 401
+- [ ] **REFRESH-04**: Refresh endpoint rate limited (10/minute)
+
+### Password Reset
+
+- [ ] **RESET-01**: User can request password reset by email
+- [ ] **RESET-02**: Password reset doesn't reveal whether email exists
+- [ ] **RESET-03**: Password reset rate limited (3/hour per email)
+- [ ] **RESET-04**: 6-digit reset code sent via email (15min expiry)
+- [ ] **RESET-05**: User can verify reset code and receive one-time reset token
+- [ ] **RESET-06**: Reset token valid for 1 hour, single use only
+- [ ] **RESET-07**: User can set new password with reset token
+- [ ] **RESET-08**: Password reset invalidates all existing sessions
+- [ ] **RESET-09**: Password reset auto-logs user in with new tokens
+- [ ] **RESET-10**: Confirmation email sent after password change
+
+### Rate Limiting
+
+- [ ] **RATE-01**: Rate limiting middleware using Redis
+- [ ] **RATE-02**: Rate limit info returned in response headers
+- [ ] **RATE-03**: TTL-based cleanup of rate limit records
+
+### Email Service
+
+- [ ] **EMAIL-01**: Email service configured (SendGrid or AWS SES)
+- [ ] **EMAIL-02**: Welcome email template (Ukrainian)
+- [ ] **EMAIL-03**: Verification code email template (Ukrainian)
+- [ ] **EMAIL-04**: Password reset code email template (Ukrainian)
+- [ ] **EMAIL-05**: Password changed confirmation email template (Ukrainian)
+- [ ] **EMAIL-06**: Emails sent asynchronously (non-blocking)
+- [ ] **EMAIL-07**: Plain text fallback for all email templates
+
+### Error Handling
+
+- [ ] **ERR-01**: Global error handler catches all exceptions
+- [ ] **ERR-02**: Standardized error response format
+- [ ] **ERR-03**: Sensitive data never logged (passwords, tokens)
+- [ ] **ERR-04**: Structured logging (Winston or Pino)
+- [ ] **ERR-05**: Custom exception classes for auth errors
+
+### Testing
+
+- [ ] **TEST-01**: Unit tests for AuthService (token generation, validation, rotation)
+- [ ] **TEST-02**: Unit tests for PasswordService (hashing, comparison, validation)
+- [ ] **TEST-03**: Unit tests for all auth controllers (happy paths)
+- [ ] **TEST-04**: Unit tests for error cases and edge cases
+- [ ] **TEST-05**: Code coverage meets 80% threshold
+- [ ] **TEST-06**: Tests run in CI/CD pipeline
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### OAuth
+
+- **OAUTH-01**: User can register/login via Google OAuth
+- **OAUTH-02**: User can register/login via Apple OAuth
+- **OAUTH-03**: Apple private relay email handled correctly
+- **OAUTH-04**: OAuth connections stored and linked to users
+
+### Security Hardening
+
+- **SEC-01**: Helmet.js security headers configured
+- **SEC-02**: CORS restricted to frontend domain only
+- **SEC-03**: CSRF protection enabled
+- **SEC-04**: Content Security Policy configured
+- **SEC-05**: Input sanitization middleware (XSS protection)
+
+### Documentation & Advanced Testing
+
+- **DOC-01**: Swagger/OpenAPI documentation for all endpoints
+- **DOC-02**: Request/response examples for all endpoints
+- **TEST-07**: Integration tests for complete auth flows
+- **TEST-08**: Database transaction tests
+- **TEST-09**: Sentry integration for production errors
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Frontend/mobile app | Built separately by another team |
+| User profile management | Beyond auth scope |
+| Rehabilitation content logic | Separate service |
+| Push notifications | v2+ feature |
+| Analytics/tracking | Separate concern |
+| Multi-factor authentication | v2+ feature |
+| Social login (Facebook, etc.) | Only Google/Apple planned for v2 |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FOUND-01 | Phase 1 | Pending |
+| FOUND-02 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Pending |
+| FOUND-04 | Phase 1 | Pending |
+| FOUND-05 | Phase 1 | Pending |
+| FOUND-06 | Phase 1 | Pending |
+| FOUND-07 | Phase 1 | Pending |
+| JWT-01 | Phase 1 | Pending |
+| JWT-02 | Phase 1 | Pending |
+| JWT-03 | Phase 1 | Pending |
+| JWT-04 | Phase 1 | Pending |
+| JWT-05 | Phase 1 | Pending |
+| JWT-06 | Phase 1 | Pending |
+| PWD-01 | Phase 1 | Pending |
+| PWD-02 | Phase 1 | Pending |
+| PWD-03 | Phase 1 | Pending |
+| RATE-01 | Phase 2 | Pending |
+| RATE-02 | Phase 2 | Pending |
+| RATE-03 | Phase 2 | Pending |
+| EMAIL-01 | Phase 2 | Pending |
+| EMAIL-02 | Phase 2 | Pending |
+| EMAIL-03 | Phase 2 | Pending |
+| EMAIL-04 | Phase 2 | Pending |
+| EMAIL-05 | Phase 2 | Pending |
+| EMAIL-06 | Phase 2 | Pending |
+| EMAIL-07 | Phase 2 | Pending |
+| ERR-01 | Phase 2 | Pending |
+| ERR-02 | Phase 2 | Pending |
+| ERR-03 | Phase 2 | Pending |
+| ERR-04 | Phase 2 | Pending |
+| ERR-05 | Phase 2 | Pending |
+| REG-01 | Phase 3 | Pending |
+| REG-02 | Phase 3 | Pending |
+| REG-03 | Phase 3 | Pending |
+| REG-04 | Phase 3 | Pending |
+| REG-05 | Phase 3 | Pending |
+| REG-06 | Phase 3 | Pending |
+| REG-07 | Phase 3 | Pending |
+| REG-08 | Phase 3 | Pending |
+| VERIFY-01 | Phase 3 | Pending |
+| VERIFY-02 | Phase 3 | Pending |
+| VERIFY-03 | Phase 3 | Pending |
+| VERIFY-04 | Phase 3 | Pending |
+| VERIFY-05 | Phase 3 | Pending |
+| VERIFY-06 | Phase 3 | Pending |
+| LOGIN-01 | Phase 4 | Pending |
+| LOGIN-02 | Phase 4 | Pending |
+| LOGIN-03 | Phase 4 | Pending |
+| LOGIN-04 | Phase 4 | Pending |
+| LOGIN-05 | Phase 4 | Pending |
+| LOGIN-06 | Phase 4 | Pending |
+| LOGIN-07 | Phase 4 | Pending |
+| LOGOUT-01 | Phase 4 | Pending |
+| LOGOUT-02 | Phase 4 | Pending |
+| REFRESH-01 | Phase 4 | Pending |
+| REFRESH-02 | Phase 4 | Pending |
+| REFRESH-03 | Phase 4 | Pending |
+| REFRESH-04 | Phase 4 | Pending |
+| RESET-01 | Phase 5 | Pending |
+| RESET-02 | Phase 5 | Pending |
+| RESET-03 | Phase 5 | Pending |
+| RESET-04 | Phase 5 | Pending |
+| RESET-05 | Phase 5 | Pending |
+| RESET-06 | Phase 5 | Pending |
+| RESET-07 | Phase 5 | Pending |
+| RESET-08 | Phase 5 | Pending |
+| RESET-09 | Phase 5 | Pending |
+| RESET-10 | Phase 5 | Pending |
+| TEST-01 | Phase 6 | Pending |
+| TEST-02 | Phase 6 | Pending |
+| TEST-03 | Phase 6 | Pending |
+| TEST-04 | Phase 6 | Pending |
+| TEST-05 | Phase 6 | Pending |
+| TEST-06 | Phase 6 | Pending |
+
+**Coverage:**
+- v1 requirements: 56 total
+- Mapped to phases: 56
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2025-02-05*
+*Last updated: 2025-02-05 after initial definition*
