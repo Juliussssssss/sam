@@ -8,3 +8,57 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  phone         String?  @unique
+  passwordHash  String
+  firstName     String?
+  lastName      String?
+  birthDate     DateTime?
+
+  // Verification
+  isVerified    Boolean  @default(false)
+  verificationCode String?
+  verificationCodeExpiry DateTime?
+  verificationAttempts Int @default(0)
+
+  // Account status
+  isLocked      Boolean  @default(false)
+  lockExpiry    DateTime?
+  failedLoginAttempts Int @default(0)
+  lastFailedLogin DateTime?
+
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  lastLoginAt   DateTime?
+
+  // Relations
+  refreshTokens RefreshToken[]
+
+  @@index([email])
+  @@index([phone])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Token metadata
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+
+  // For reuse detection - track token family
+  familyId  String
+
+  @@index([token])
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
