@@ -19,7 +19,7 @@ export class JwtAuthService {
       {
         privateKey: this.configService.get<string>('JWT_PRIVATE_KEY'),
         algorithm: 'RS256',
-        expiresIn: this.configService.get<string>('JWT_ACCESS_EXPIRES', '15m'),
+        expiresIn: this.configService.get<string>('JWT_ACCESS_EXPIRES', '15m') as any,
       },
     );
   }
