@@ -9,28 +9,28 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation
 
-- [ ] **FOUND-01**: NestJS project initialized with TypeScript configuration
-- [ ] **FOUND-02**: ESLint + Prettier configured with consistent rules
-- [ ] **FOUND-03**: Environment variables managed via .env with .env.example template
-- [ ] **FOUND-04**: Docker Compose runs PostgreSQL and Redis for local development
-- [ ] **FOUND-05**: Prisma ORM configured with database connection pooling
-- [ ] **FOUND-06**: Database migrations created for all auth tables
-- [ ] **FOUND-07**: Seed data available for development
+- [x] **FOUND-01**: NestJS project initialized with TypeScript configuration
+- [x] **FOUND-02**: ESLint + Prettier configured with consistent rules
+- [x] **FOUND-03**: Environment variables managed via .env with .env.example template
+- [x] **FOUND-04**: Docker Compose runs PostgreSQL and Redis for local development
+- [x] **FOUND-05**: Prisma ORM configured with database connection pooling
+- [x] **FOUND-06**: Database migrations created for all auth tables
+- [x] **FOUND-07**: Seed data available for development
 
 ### JWT Service
 
-- [ ] **JWT-01**: Access tokens generated with RS256 signing
-- [ ] **JWT-02**: Access tokens validated with proper error handling
-- [ ] **JWT-03**: Refresh tokens generated and stored in database
-- [ ] **JWT-04**: Refresh token rotation implemented (new pair on refresh)
-- [ ] **JWT-05**: Token reuse detection revokes all user tokens on suspicious activity
-- [ ] **JWT-06**: Auth middleware validates tokens on protected routes
+- [x] **JWT-01**: Access tokens generated with RS256 signing
+- [x] **JWT-02**: Access tokens validated with proper error handling
+- [x] **JWT-03**: Refresh tokens generated and stored in database
+- [x] **JWT-04**: Refresh token rotation implemented (new pair on refresh)
+- [x] **JWT-05**: Token reuse detection revokes all user tokens on suspicious activity
+- [x] **JWT-06**: Auth middleware validates tokens on protected routes
 
 ### Password Service
 
-- [ ] **PWD-01**: Passwords hashed with bcrypt (cost factor 12)
-- [ ] **PWD-02**: Password comparison handles timing-safe comparison
-- [ ] **PWD-03**: Password strength validation enforced (min length, complexity)
+- [x] **PWD-01**: Passwords hashed with bcrypt (cost factor 12)
+- [x] **PWD-02**: Password comparison handles timing-safe comparison
+- [x] **PWD-03**: Password strength validation enforced (min length, complexity)
 
 ### Registration
 
@@ -163,22 +163,22 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
-| FOUND-03 | Phase 1 | Pending |
-| FOUND-04 | Phase 1 | Pending |
-| FOUND-05 | Phase 1 | Pending |
-| FOUND-06 | Phase 1 | Pending |
-| FOUND-07 | Phase 1 | Pending |
-| JWT-01 | Phase 1 | Pending |
-| JWT-02 | Phase 1 | Pending |
-| JWT-03 | Phase 1 | Pending |
-| JWT-04 | Phase 1 | Pending |
-| JWT-05 | Phase 1 | Pending |
-| JWT-06 | Phase 1 | Pending |
-| PWD-01 | Phase 1 | Pending |
-| PWD-02 | Phase 1 | Pending |
-| PWD-03 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
+| FOUND-02 | Phase 1 | Complete |
+| FOUND-03 | Phase 1 | Complete |
+| FOUND-04 | Phase 1 | Complete |
+| FOUND-05 | Phase 1 | Complete |
+| FOUND-06 | Phase 1 | Complete |
+| FOUND-07 | Phase 1 | Complete |
+| JWT-01 | Phase 1 | Complete |
+| JWT-02 | Phase 1 | Complete |
+| JWT-03 | Phase 1 | Complete |
+| JWT-04 | Phase 1 | Complete |
+| JWT-05 | Phase 1 | Complete |
+| JWT-06 | Phase 1 | Complete |
+| PWD-01 | Phase 1 | Complete |
+| PWD-02 | Phase 1 | Complete |
+| PWD-03 | Phase 1 | Complete |
 | RATE-01 | Phase 2 | Pending |
 | RATE-02 | Phase 2 | Pending |
 | RATE-03 | Phase 2 | Pending |

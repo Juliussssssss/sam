@@ -12,7 +12,7 @@ The SAM Auth Backend ships in six sequential phases. Phases 1-2 lay the technica
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Project scaffolding, database, JWT service, and password service
+- [x] **Phase 1: Foundation** - Project scaffolding, database, JWT service, and password service
 - [ ] **Phase 2: Infrastructure** - Rate limiting, email delivery, and error handling services
 - [ ] **Phase 3: Registration** - End-to-end signup with email verification
 - [ ] **Phase 4: Login & Session** - Login, token refresh, and logout flows
@@ -41,12 +41,12 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 6 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffold, ESLint/Prettier, environment configuration
-- [ ] 01-02-PLAN.md — Docker Compose (PostgreSQL, Redis), Prisma ORM setup
-- [ ] 01-03-PLAN.md — Database schema, migrations, seed data
-- [ ] 01-04-PLAN.md — Password service (TDD: bcrypt hashing, strength validation)
-- [ ] 01-05-PLAN.md — JWT service + auth guard (TDD: RS256 tokens, rotation, reuse detection)
-- [ ] 01-06-PLAN.md — Gap closure: fix refresh token reuse detection (soft-delete rotation)
+- [x] 01-01-PLAN.md — Project scaffold, ESLint/Prettier, environment configuration
+- [x] 01-02-PLAN.md — Docker Compose (PostgreSQL, Redis), Prisma ORM setup
+- [x] 01-03-PLAN.md — Database schema, migrations, seed data
+- [x] 01-04-PLAN.md — Password service (TDD: bcrypt hashing, strength validation)
+- [x] 01-05-PLAN.md — JWT service + auth guard (TDD: RS256 tokens, rotation, reuse detection)
+- [x] 01-06-PLAN.md — Gap closure: fix refresh token reuse detection (soft-delete rotation)
 
 ---
 
@@ -153,7 +153,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 5/6 | Gap closure | - |
+| 1. Foundation | 6/6 | ✓ Complete | 2026-02-06 |
 | 2. Infrastructure | 0/TBD | Not started | - |
 | 3. Registration | 0/TBD | Not started | - |
 | 4. Login & Session | 0/TBD | Not started | - |
