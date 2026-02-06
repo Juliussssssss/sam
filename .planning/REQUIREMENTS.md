@@ -89,27 +89,27 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Rate Limiting
 
-- [ ] **RATE-01**: Rate limiting middleware using Redis
-- [ ] **RATE-02**: Rate limit info returned in response headers
-- [ ] **RATE-03**: TTL-based cleanup of rate limit records
+- [x] **RATE-01**: Rate limiting middleware using Redis
+- [x] **RATE-02**: Rate limit info returned in response headers
+- [x] **RATE-03**: TTL-based cleanup of rate limit records
 
 ### Email Service
 
-- [ ] **EMAIL-01**: Email service configured (SendGrid or AWS SES)
-- [ ] **EMAIL-02**: Welcome email template (Ukrainian)
-- [ ] **EMAIL-03**: Verification code email template (Ukrainian)
-- [ ] **EMAIL-04**: Password reset code email template (Ukrainian)
-- [ ] **EMAIL-05**: Password changed confirmation email template (Ukrainian)
-- [ ] **EMAIL-06**: Emails sent asynchronously (non-blocking)
-- [ ] **EMAIL-07**: Plain text fallback for all email templates
+- [x] **EMAIL-01**: Email service configured (SendGrid or AWS SES)
+- [x] **EMAIL-02**: Welcome email template (Ukrainian)
+- [x] **EMAIL-03**: Verification code email template (Ukrainian)
+- [x] **EMAIL-04**: Password reset code email template (Ukrainian)
+- [x] **EMAIL-05**: Password changed confirmation email template (Ukrainian)
+- [x] **EMAIL-06**: Emails sent asynchronously (non-blocking)
+- [x] **EMAIL-07**: Plain text fallback for all email templates
 
 ### Error Handling
 
-- [ ] **ERR-01**: Global error handler catches all exceptions
-- [ ] **ERR-02**: Standardized error response format
-- [ ] **ERR-03**: Sensitive data never logged (passwords, tokens)
-- [ ] **ERR-04**: Structured logging (Winston or Pino)
-- [ ] **ERR-05**: Custom exception classes for auth errors
+- [x] **ERR-01**: Global error handler catches all exceptions
+- [x] **ERR-02**: Standardized error response format
+- [x] **ERR-03**: Sensitive data never logged (passwords, tokens)
+- [x] **ERR-04**: Structured logging (Winston or Pino)
+- [x] **ERR-05**: Custom exception classes for auth errors
 
 ### Testing
 
@@ -179,21 +179,21 @@ Deferred to future release. Tracked but not in current roadmap.
 | PWD-01 | Phase 1 | Complete |
 | PWD-02 | Phase 1 | Complete |
 | PWD-03 | Phase 1 | Complete |
-| RATE-01 | Phase 2 | Pending |
-| RATE-02 | Phase 2 | Pending |
-| RATE-03 | Phase 2 | Pending |
-| EMAIL-01 | Phase 2 | Pending |
-| EMAIL-02 | Phase 2 | Pending |
-| EMAIL-03 | Phase 2 | Pending |
-| EMAIL-04 | Phase 2 | Pending |
-| EMAIL-05 | Phase 2 | Pending |
-| EMAIL-06 | Phase 2 | Pending |
-| EMAIL-07 | Phase 2 | Pending |
-| ERR-01 | Phase 2 | Pending |
-| ERR-02 | Phase 2 | Pending |
-| ERR-03 | Phase 2 | Pending |
-| ERR-04 | Phase 2 | Pending |
-| ERR-05 | Phase 2 | Pending |
+| RATE-01 | Phase 2 | Complete |
+| RATE-02 | Phase 2 | Complete |
+| RATE-03 | Phase 2 | Complete |
+| EMAIL-01 | Phase 2 | Complete |
+| EMAIL-02 | Phase 2 | Complete |
+| EMAIL-03 | Phase 2 | Complete |
+| EMAIL-04 | Phase 2 | Complete |
+| EMAIL-05 | Phase 2 | Complete |
+| EMAIL-06 | Phase 2 | Complete |
+| EMAIL-07 | Phase 2 | Complete |
+| ERR-01 | Phase 2 | Complete |
+| ERR-02 | Phase 2 | Complete |
+| ERR-03 | Phase 2 | Complete |
+| ERR-04 | Phase 2 | Complete |
+| ERR-05 | Phase 2 | Complete |
 | REG-01 | Phase 3 | Pending |
 | REG-02 | Phase 3 | Pending |
 | REG-03 | Phase 3 | Pending |

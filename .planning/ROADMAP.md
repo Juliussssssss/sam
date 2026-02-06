@@ -13,7 +13,7 @@ The SAM Auth Backend ships in six sequential phases. Phases 1-2 lay the technica
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project scaffolding, database, JWT service, and password service
-- [ ] **Phase 2: Infrastructure** - Rate limiting, email delivery, and error handling services
+- [x] **Phase 2: Infrastructure** - Rate limiting, email delivery, and error handling services
 - [ ] **Phase 3: Registration** - End-to-end signup with email verification
 - [ ] **Phase 4: Login & Session** - Login, token refresh, and logout flows
 - [ ] **Phase 5: Password Reset** - Full forgot-password flow with session invalidation
@@ -68,10 +68,10 @@ Plans:
 **Plans:** 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Structured logging with Pino (nestjs-pino, redaction, pretty-print)
-- [ ] 02-02-PLAN.md — Rate limiting with Redis (@nestjs/throttler, custom headers, global guard)
-- [ ] 02-03-PLAN.md — Error handling (global exception filters, custom auth exceptions)
-- [ ] 02-04-PLAN.md — Email service (BullMQ queue, Handlebars templates, SMTP delivery)
+- [x] 02-01-PLAN.md — Structured logging with Pino (nestjs-pino, redaction, pretty-print)
+- [x] 02-02-PLAN.md — Rate limiting with Redis (@nestjs/throttler, custom headers, global guard)
+- [x] 02-03-PLAN.md — Error handling (global exception filters, custom auth exceptions)
+- [x] 02-04-PLAN.md — Email service (BullMQ queue, Handlebars templates, SMTP delivery)
 
 ---
 
@@ -160,7 +160,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 6/6 | ✓ Complete | 2026-02-06 |
-| 2. Infrastructure | 0/4 | Not started | - |
+| 2. Infrastructure | 4/4 | ✓ Complete | 2026-02-06 |
 | 3. Registration | 0/TBD | Not started | - |
 | 4. Login & Session | 0/TBD | Not started | - |
 | 5. Password Reset | 0/TBD | Not started | - |
