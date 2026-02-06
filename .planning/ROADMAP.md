@@ -38,7 +38,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Access and refresh tokens can be generated, validated, rotated, and reuse-detected programmatically via the JWT service
   5. Passwords are hashed at bcrypt cost 12, compared with timing-safe semantics, and strength rules are enforced
 
-**Plans:** 5 plans
+**Plans:** 6 plans
 
 Plans:
 - [ ] 01-01-PLAN.md — Project scaffold, ESLint/Prettier, environment configuration
@@ -46,6 +46,7 @@ Plans:
 - [ ] 01-03-PLAN.md — Database schema, migrations, seed data
 - [ ] 01-04-PLAN.md — Password service (TDD: bcrypt hashing, strength validation)
 - [ ] 01-05-PLAN.md — JWT service + auth guard (TDD: RS256 tokens, rotation, reuse detection)
+- [ ] 01-06-PLAN.md — Gap closure: fix refresh token reuse detection (soft-delete rotation)
 
 ---
 
@@ -152,7 +153,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/5 | Planned | - |
+| 1. Foundation | 5/6 | Gap closure | - |
 | 2. Infrastructure | 0/TBD | Not started | - |
 | 3. Registration | 0/TBD | Not started | - |
 | 4. Login & Session | 0/TBD | Not started | - |
