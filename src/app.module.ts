@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { validationSchema } from './config/app.config';
 import { PrismaModule } from './prisma/prisma.module';
+import { PasswordModule } from './password/password.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 
@@ -13,6 +14,7 @@ import { AppService } from './app.service';
       validationSchema,
     }),
     PrismaModule,
+    PasswordModule,
   ],
   controllers: [AppController],
   providers: [AppService],
