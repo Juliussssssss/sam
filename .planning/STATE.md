@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 2 of 6 (Infrastructure)
-Plan: 2 of 4 in current phase
+Plan: 3 of 4 in current phase
 Status: In progress
-Last activity: 2026-02-06 -- Completed 02-02-PLAN.md (Redis-backed Rate Limiting)
+Last activity: 2026-02-06 -- Completed 02-03-PLAN.md (Global Exception Handling)
 
-Progress: [████████████░░] 8/10 plans (80%)
+Progress: [████████████░░] 9/10 plans (90%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 5.9 minutes
-- Total execution time: 0.79 hours
+- Total plans completed: 9
+- Average duration: 5.6 minutes
+- Total execution time: 0.84 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 6 | 33 min | 5.5 min |
-| 02-infrastructure | 2 | 16 min | 8.0 min |
+| 02-infrastructure | 3 | 20 min | 6.7 min |
 
 **Recent Trend:**
-- Last 6 plans: 01-03 (3m), 01-04 (2m), 01-05 (10m), 01-06 (4m), 02-01 (6m), 02-02 (10m)
-- Trend: Phase 2 plans taking longer (infrastructure setup complexity)
+- Last 6 plans: 01-04 (2m), 01-05 (10m), 01-06 (4m), 02-01 (6m), 02-02 (10m), 02-03 (4m)
+- Trend: Phase 2 infrastructure plans varying (02-01: 6m, 02-02: 10m, 02-03: 4m)
 
 *Updated after each plan completion*
 
@@ -70,6 +70,10 @@ Recent decisions affecting current work:
 - skipIf on strict throttler for opt-in pattern (prevents dual enforcement) (02-02)
 - Default throttler 20/60s for general endpoints, strict throttler 3/60s for auth endpoints (02-02)
 - IP-based rate limiting with future extensibility to user-based tracking (02-02)
+- Two-tier exception filter strategy: catch-all (AllExceptionsFilter) and specific (HttpExceptionFilter) (02-03)
+- Generic 500 message for unhandled errors (never expose internal details) (02-03)
+- Custom auth exception classes with security-safe defaults (prevents enumeration, timing attacks) (02-03)
+- Recursive sanitization for error logs strips sensitive keys (password, token, secret) (02-03)
 
 ### Pending Todos
 
@@ -82,11 +86,11 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-06 17:28 UTC
-Stopped at: Completed 02-02-PLAN.md (Redis-backed Rate Limiting) - Phase 2 progressing
+Stopped at: Completed 02-03-PLAN.md (Global Exception Handling) - Phase 2 progressing
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
 All foundational infrastructure ready. All JWT verification criteria (JWT-01 through JWT-07) passing.
 
-**Phase 2 (Infrastructure) In Progress:**
-Structured logging (02-01) and rate limiting (02-02) complete. Two plans remaining: error handling (02-03) and email service (02-04).
+**Phase 2 (Infrastructure) Near Complete:**
+Structured logging (02-01), rate limiting (02-02), and error handling (02-03) complete. One plan remaining: email service (02-04).
