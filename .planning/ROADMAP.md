@@ -65,7 +65,13 @@ Plans:
   4. All unhandled exceptions return a consistent structured error response; passwords and tokens never appear in logs
   5. Structured logs are emitted for every error with sufficient context to diagnose without exposing sensitive data
 
-**Plans:** TBD
+**Plans:** 4 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Structured logging with Pino (nestjs-pino, redaction, pretty-print)
+- [ ] 02-02-PLAN.md — Rate limiting with Redis (@nestjs/throttler, custom headers, global guard)
+- [ ] 02-03-PLAN.md — Error handling (global exception filters, custom auth exceptions)
+- [ ] 02-04-PLAN.md — Email service (BullMQ queue, Handlebars templates, SMTP delivery)
 
 ---
 
@@ -154,7 +160,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 6/6 | ✓ Complete | 2026-02-06 |
-| 2. Infrastructure | 0/TBD | Not started | - |
+| 2. Infrastructure | 0/4 | Not started | - |
 | 3. Registration | 0/TBD | Not started | - |
 | 4. Login & Session | 0/TBD | Not started | - |
 | 5. Password Reset | 0/TBD | Not started | - |
