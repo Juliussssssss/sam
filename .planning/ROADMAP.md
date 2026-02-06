@@ -86,12 +86,15 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. User submits valid registration data (email, phone, password, birthdate) and receives a 201 confirmation without tokens
   2. Duplicate email or phone returns 409; no response reveals which specific field collided
-  3. A user under 18 is rejected at registration before any data is persisted
-  4. A 6-digit verification code arrives in a Ukrainian-language email within seconds of a successful registration
-  5. Entering the correct code returns valid access and refresh tokens and marks the account as verified
-  6. After 5 consecutive wrong codes the verification endpoint rejects further attempts; requesting a new code resets the counter and invalidates prior codes
+  3. A 6-digit verification code arrives in a Ukrainian-language email within seconds of a successful registration
+  4. Entering the correct code returns valid access and refresh tokens and marks the account as verified
+  5. After 5 consecutive wrong codes the verification endpoint rejects further attempts; requesting a new code resets the counter and invalidates prior codes
 
-**Plans:** TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Auth module scaffold, DTOs, @MinAge decorator, registration endpoint (POST /auth/register)
+- [ ] 03-02-PLAN.md — Email verification endpoint (POST /auth/verify) and resend verification (POST /auth/resend-verification)
 
 ---
 
@@ -161,7 +164,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Foundation | 6/6 | ✓ Complete | 2026-02-06 |
 | 2. Infrastructure | 4/4 | ✓ Complete | 2026-02-06 |
-| 3. Registration | 0/TBD | Not started | - |
+| 3. Registration | 0/2 | In progress | - |
 | 4. Login & Session | 0/TBD | Not started | - |
 | 5. Password Reset | 0/TBD | Not started | - |
 | 6. Testing | 0/TBD | Not started | - |
