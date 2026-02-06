@@ -56,6 +56,8 @@ owIDAQAB
       findFirst: jest.fn(),
       delete: jest.fn(),
       deleteMany: jest.fn(),
+      update: jest.fn(),
+      updateMany: jest.fn(),
     },
   };
 
@@ -226,7 +228,7 @@ owIDAQAB
       };
 
       mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
-      mockPrismaService.refreshToken.delete.mockResolvedValue(storedToken);
+      mockPrismaService.refreshToken.update.mockResolvedValue(storedToken);
       mockPrismaService.refreshToken.create.mockResolvedValue({
         ...storedToken,
         token: 'new-refresh-token',
@@ -240,7 +242,7 @@ owIDAQAB
       expect(typeof result.refreshToken).toBe('string');
     });
 
-    it('should delete old refresh token', async () => {
+    it('should soft-delete old refresh token on rotation', async () => {
       const oldToken = 'old-refresh-token';
       const storedToken = {
         id: 'token-id',
@@ -273,7 +275,7 @@ owIDAQAB
       };
 
       mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
-      mockPrismaService.refreshToken.delete.mockResolvedValue(storedToken);
+      mockPrismaService.refreshToken.update.mockResolvedValue(storedToken);
       mockPrismaService.refreshToken.create.mockResolvedValue({
         ...storedToken,
         token: 'new-refresh-token',
@@ -281,8 +283,9 @@ owIDAQAB
 
       await service.rotateTokens(oldToken);
 
-      expect(mockPrismaService.refreshToken.delete).toHaveBeenCalledWith({
+      expect(mockPrismaService.refreshToken.update).toHaveBeenCalledWith({
         where: { token: oldToken },
+        data: { revokedAt: expect.any(Date) },
       });
     });
 
@@ -320,7 +323,7 @@ owIDAQAB
       };
 
       mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
-      mockPrismaService.refreshToken.delete.mockResolvedValue(storedToken);
+      mockPrismaService.refreshToken.update.mockResolvedValue(storedToken);
       mockPrismaService.refreshToken.create.mockResolvedValue({
         ...storedToken,
         token: 'new-refresh-token',
@@ -376,83 +379,140 @@ owIDAQAB
   });
 
   describe('reuse detection', () => {
-    it('should revoke all tokens when reuse detected', async () => {
-      const oldToken = 'stolen-token';
+    it('should revoke all tokens in family when reuse detected', async () => {
+      const oldToken = 'already-used-token';
       const familyId = 'family-uuid';
-
-      mockPrismaService.refreshToken.findUnique.mockResolvedValue(null);
-      mockPrismaService.refreshToken.findFirst.mockResolvedValue({
+      const storedToken = {
         id: 'token-id',
-        token: 'different-token',
+        token: oldToken,
         userId: 'user-123',
         familyId,
         expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
         createdAt: new Date(),
-        revokedAt: null,
-      });
+        revokedAt: new Date(Date.now() - 60000), // Token was already revoked
+        user: {
+          id: 'user-123',
+          email: 'test@example.com',
+          phone: null,
+          passwordHash: 'hash',
+          firstName: null,
+          lastName: null,
+          birthDate: null,
+          isVerified: false,
+          verificationCode: null,
+          verificationCodeExpiry: null,
+          verificationAttempts: 0,
+          isLocked: false,
+          lockExpiry: null,
+          failedLoginAttempts: 0,
+          lastFailedLogin: null,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          lastLoginAt: null,
+        },
+      };
+
+      mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
+      mockPrismaService.refreshToken.updateMany.mockResolvedValue({ count: 2 });
 
       await expect(service.rotateTokens(oldToken)).rejects.toThrow(
         UnauthorizedException,
       );
 
-      expect(mockPrismaService.refreshToken.deleteMany).toHaveBeenCalledWith({
-        where: { familyId },
+      expect(mockPrismaService.refreshToken.updateMany).toHaveBeenCalledWith({
+        where: { familyId, revokedAt: null },
+        data: { revokedAt: expect.any(Date) },
       });
     });
 
     it('should throw UnauthorizedException with reuse message', async () => {
-      const oldToken = 'stolen-token';
+      const oldToken = 'already-used-token';
       const familyId = 'family-uuid';
-
-      mockPrismaService.refreshToken.findUnique.mockResolvedValue(null);
-      mockPrismaService.refreshToken.findFirst.mockResolvedValue({
+      const storedToken = {
         id: 'token-id',
-        token: 'different-token',
+        token: oldToken,
         userId: 'user-123',
         familyId,
         expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
         createdAt: new Date(),
-        revokedAt: null,
-      });
+        revokedAt: new Date(Date.now() - 60000), // Token was already revoked
+        user: {
+          id: 'user-123',
+          email: 'test@example.com',
+          phone: null,
+          passwordHash: 'hash',
+          firstName: null,
+          lastName: null,
+          birthDate: null,
+          isVerified: false,
+          verificationCode: null,
+          verificationCodeExpiry: null,
+          verificationAttempts: 0,
+          isLocked: false,
+          lockExpiry: null,
+          failedLoginAttempts: 0,
+          lastFailedLogin: null,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+          lastLoginAt: null,
+        },
+      };
+
+      mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
+      mockPrismaService.refreshToken.updateMany.mockResolvedValue({ count: 2 });
 
       await expect(service.rotateTokens(oldToken)).rejects.toThrow(
         'Token reuse detected',
       );
     });
+
+    it('should throw for token not found in database', async () => {
+      const nonexistentToken = 'nonexistent-token';
+
+      mockPrismaService.refreshToken.findUnique.mockResolvedValue(null);
+
+      await expect(service.rotateTokens(nonexistentToken)).rejects.toThrow(
+        'Invalid refresh token',
+      );
+
+      expect(mockPrismaService.refreshToken.updateMany).not.toHaveBeenCalled();
+    });
   });
 
   describe('revokeToken', () => {
-    it('should delete single token from database', async () => {
+    it('should soft-delete single token from database', async () => {
       const token = 'refresh-token';
-      mockPrismaService.refreshToken.delete.mockResolvedValue({
+      mockPrismaService.refreshToken.update.mockResolvedValue({
         id: 'token-id',
         token,
         userId: 'user-123',
         familyId: 'family-uuid',
         expiresAt: new Date(),
         createdAt: new Date(),
-        revokedAt: null,
+        revokedAt: new Date(),
       });
 
       await service.revokeToken(token);
 
-      expect(mockPrismaService.refreshToken.delete).toHaveBeenCalledWith({
+      expect(mockPrismaService.refreshToken.update).toHaveBeenCalledWith({
         where: { token },
+        data: { revokedAt: expect.any(Date) },
       });
     });
   });
 
   describe('revokeAllUserTokens', () => {
-    it('should delete all tokens for user', async () => {
+    it('should soft-delete all active tokens for user', async () => {
       const userId = 'user-123';
-      mockPrismaService.refreshToken.deleteMany.mockResolvedValue({
+      mockPrismaService.refreshToken.updateMany.mockResolvedValue({
         count: 3,
       });
 
       await service.revokeAllUserTokens(userId);
 
-      expect(mockPrismaService.refreshToken.deleteMany).toHaveBeenCalledWith({
-        where: { userId },
+      expect(mockPrismaService.refreshToken.updateMany).toHaveBeenCalledWith({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: expect.any(Date) },
       });
     });
   });
