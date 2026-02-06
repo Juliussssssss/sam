@@ -10,29 +10,29 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 2 of 6 (Infrastructure)
-Plan: 1 of 4 in current phase
+Plan: 2 of 4 in current phase
 Status: In progress
-Last activity: 2026-02-06 -- Completed 02-01-PLAN.md (Structured Logging)
+Last activity: 2026-02-06 -- Completed 02-02-PLAN.md (Redis-backed Rate Limiting)
 
-Progress: [███████████░░░] 7/10 plans (70%)
+Progress: [████████████░░] 8/10 plans (80%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
-- Average duration: 5.6 minutes
-- Total execution time: 0.65 hours
+- Total plans completed: 8
+- Average duration: 5.9 minutes
+- Total execution time: 0.79 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 6 | 33 min | 5.5 min |
-| 02-infrastructure | 1 | 6 min | 6.0 min |
+| 02-infrastructure | 2 | 16 min | 8.0 min |
 
 **Recent Trend:**
-- Last 6 plans: 01-02 (7m), 01-03 (3m), 01-04 (2m), 01-05 (10m), 01-06 (4m), 02-01 (6m)
-- Trend: Steady velocity maintained entering Phase 2
+- Last 6 plans: 01-03 (3m), 01-04 (2m), 01-05 (10m), 01-06 (4m), 02-01 (6m), 02-02 (10m)
+- Trend: Phase 2 plans taking longer (infrastructure setup complexity)
 
 *Updated after each plan completion*
 
@@ -67,6 +67,9 @@ Recent decisions affecting current work:
 - Pino chosen for structured logging over Winston (lower overhead, better NestJS integration) (02-01)
 - Authorization headers excluded from request serializer entirely to prevent token leakage (02-01)
 - pino-pretty only in development, raw JSON in production for log aggregation (02-01)
+- skipIf on strict throttler for opt-in pattern (prevents dual enforcement) (02-02)
+- Default throttler 20/60s for general endpoints, strict throttler 3/60s for auth endpoints (02-02)
+- IP-based rate limiting with future extensibility to user-based tracking (02-02)
 
 ### Pending Todos
 
@@ -78,12 +81,12 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06 17:17 UTC
-Stopped at: Completed 02-01-PLAN.md (Structured Logging) - Phase 2 started
+Last session: 2026-02-06 17:28 UTC
+Stopped at: Completed 02-02-PLAN.md (Redis-backed Rate Limiting) - Phase 2 progressing
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
 All foundational infrastructure ready. All JWT verification criteria (JWT-01 through JWT-07) passing.
 
 **Phase 2 (Infrastructure) In Progress:**
-Structured logging complete. Ready for error handling (02-02), email service (02-03), and rate limiting (02-04).
+Structured logging (02-01) and rate limiting (02-02) complete. Two plans remaining: error handling (02-03) and email service (02-04).
