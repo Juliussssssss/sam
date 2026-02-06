@@ -59,30 +59,32 @@ export class JwtAuthService {
     });
 
     if (!storedToken) {
-      // Token not found - check for reuse attack
-      // Look for any token with same family to detect reuse
-      const familyRecord = await this.prisma.refreshToken.findFirst({
-        where: {},
-      });
-
-      if (familyRecord) {
-        await this.prisma.refreshToken.deleteMany({
-          where: { familyId: familyRecord.familyId },
-        });
-        throw new UnauthorizedException('Token reuse detected');
-      }
-
+      // Token not in DB at all -- invalid token, not a reuse scenario
       throw new UnauthorizedException('Invalid refresh token');
     }
 
+    // If token has been revoked, this is a reuse attack
+    if (storedToken.revokedAt) {
+      // Revoke ALL tokens in the family (soft-delete)
+      await this.prisma.refreshToken.updateMany({
+        where: { familyId: storedToken.familyId, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
+      throw new UnauthorizedException('Token reuse detected');
+    }
+
+    // Check expiry
     if (storedToken.expiresAt < new Date()) {
       throw new UnauthorizedException('Refresh token expired');
     }
 
-    await this.prisma.refreshToken.delete({
+    // Soft-delete old token (mark as used, keep for reuse detection)
+    await this.prisma.refreshToken.update({
       where: { token: refreshToken },
+      data: { revokedAt: new Date() },
     });
 
+    // Create new token in same family
     const newRefreshToken = randomUUID();
     const expiresAt = this.calculateRefreshExpiry();
 
@@ -107,14 +109,16 @@ export class JwtAuthService {
   }
 
   async revokeToken(refreshToken: string): Promise<void> {
-    await this.prisma.refreshToken.delete({
+    await this.prisma.refreshToken.update({
       where: { token: refreshToken },
+      data: { revokedAt: new Date() },
     });
   }
 
   async revokeAllUserTokens(userId: string): Promise<void> {
-    await this.prisma.refreshToken.deleteMany({
-      where: { userId },
+    await this.prisma.refreshToken.updateMany({
+      where: { userId, revokedAt: null },
+      data: { revokedAt: new Date() },
     });
   }
 
