@@ -35,10 +35,10 @@ export class JwtAuthService {
     }
   }
 
-  async generateRefreshToken(userId: string): Promise<RefreshTokenData> {
+  async generateRefreshToken(userId: string, customTtl?: string): Promise<RefreshTokenData> {
     const token = randomUUID();
     const familyId = randomUUID();
-    const expiresAt = this.calculateRefreshExpiry();
+    const expiresAt = this.calculateRefreshExpiry(customTtl);
 
     await this.prisma.refreshToken.create({
       data: {
@@ -122,8 +122,8 @@ export class JwtAuthService {
     });
   }
 
-  private calculateRefreshExpiry(): Date {
-    const expiresIn = this.configService.get<string>('JWT_REFRESH_EXPIRES', '7d');
+  private calculateRefreshExpiry(customTtl?: string): Date {
+    const expiresIn = customTtl ?? this.configService.get<string>('JWT_REFRESH_EXPIRES', '7d');
     const ms = this.parseExpiry(expiresIn);
     return new Date(Date.now() + ms);
   }
