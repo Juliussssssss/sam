@@ -4,6 +4,7 @@ import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { VerifyCodeDto } from './dto/verify-code.dto';
 import { ResendVerificationDto } from './dto/resend-verification.dto';
+import { LoginDto } from './dto/login.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -28,5 +29,12 @@ export class AuthController {
   @Throttle({ default: { limit: 3, ttl: 3600000 } }) // 3 per hour per IP
   async resendVerification(@Body() dto: ResendVerificationDto) {
     return this.authService.resendVerificationCode(dto);
+  }
+
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 5, ttl: 60000 } }) // 5 per minute per IP
+  async login(@Body() dto: LoginDto) {
+    return this.authService.login(dto);
   }
 }
