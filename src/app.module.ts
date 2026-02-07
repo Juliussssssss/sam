@@ -8,6 +8,7 @@ import { PasswordModule } from './password/password.module';
 import { JwtAuthModule } from './jwt/jwt.module';
 import { RateLimitModule } from './rate-limit/rate-limit.module';
 import { EmailModule } from './email/email.module';
+import { AuthModule } from './auth/auth.module';
 import { CustomThrottlerGuard } from './rate-limit/guards/custom-throttler.guard';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
@@ -72,6 +73,7 @@ import { AppService } from './app.service';
     JwtAuthModule,
     RateLimitModule,
     EmailModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [
