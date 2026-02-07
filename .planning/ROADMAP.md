@@ -136,7 +136,11 @@ Plans:
   4. Setting a new password with the reset token succeeds; attempting to reuse that token fails
   5. After a successful password change all existing refresh tokens are revoked and the user is automatically logged in with a fresh token pair; a confirmation email is sent
 
-**Plans:** TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Prisma schema extension (reset fields), DTOs, InvalidResetTokenException
+- [ ] 05-02-PLAN.md — Password reset service methods and controller endpoints (forgot-password, verify-reset-code, reset-password)
 
 ---
 
