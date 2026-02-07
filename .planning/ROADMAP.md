@@ -113,7 +113,11 @@ Plans:
   4. A valid refresh token yields a new token pair and the old refresh token is immediately invalidated; reusing the old token is rejected
   5. Logging out revokes the refresh token; any subsequent request using that token returns 401
 
-**Plans:** TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — Login endpoint (POST /auth/login) with brute-force protection, enumeration prevention, and remember-me
+- [ ] 04-02-PLAN.md — Token refresh (POST /auth/refresh) and logout (POST /auth/logout) endpoints
 
 ---
 
@@ -165,7 +169,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 1. Foundation | 6/6 | ✓ Complete | 2026-02-06 |
 | 2. Infrastructure | 4/4 | ✓ Complete | 2026-02-06 |
 | 3. Registration | 2/2 | ✓ Complete | 2026-02-07 |
-| 4. Login & Session | 0/TBD | Not started | - |
+| 4. Login & Session | 0/2 | Planned | - |
 | 5. Password Reset | 0/TBD | Not started | - |
 | 6. Testing | 0/TBD | Not started | - |
 
