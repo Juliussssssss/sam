@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Project scaffolding, database, JWT service, and password service
 - [x] **Phase 2: Infrastructure** - Rate limiting, email delivery, and error handling services
-- [ ] **Phase 3: Registration** - End-to-end signup with email verification
+- [x] **Phase 3: Registration** - End-to-end signup with email verification
 - [ ] **Phase 4: Login & Session** - Login, token refresh, and logout flows
 - [ ] **Phase 5: Password Reset** - Full forgot-password flow with session invalidation
 - [ ] **Phase 6: Testing** - Unit tests and 80% coverage across all auth modules
@@ -93,8 +93,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Auth module scaffold, DTOs, @MinAge decorator, registration endpoint (POST /auth/register)
-- [ ] 03-02-PLAN.md — Email verification endpoint (POST /auth/verify) and resend verification (POST /auth/resend-verification)
+- [x] 03-01-PLAN.md — Auth module scaffold, DTOs, @MinAge decorator, registration endpoint (POST /auth/register)
+- [x] 03-02-PLAN.md — Email verification endpoint (POST /auth/verify) and resend verification (POST /auth/resend-verification)
 
 ---
 
@@ -164,7 +164,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 |-------|----------------|--------|-----------|
 | 1. Foundation | 6/6 | ✓ Complete | 2026-02-06 |
 | 2. Infrastructure | 4/4 | ✓ Complete | 2026-02-06 |
-| 3. Registration | 0/2 | In progress | - |
+| 3. Registration | 2/2 | ✓ Complete | 2026-02-07 |
 | 4. Login & Session | 0/TBD | Not started | - |
 | 5. Password Reset | 0/TBD | Not started | - |
 | 6. Testing | 0/TBD | Not started | - |

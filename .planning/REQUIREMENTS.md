@@ -34,23 +34,23 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Registration
 
-- [ ] **REG-01**: User can register with email, phone, password, and birthdate
-- [ ] **REG-02**: Registration validates all input fields (DTO validation)
-- [ ] **REG-03**: Registration rejects duplicate email addresses (409)
-- [ ] **REG-04**: Registration rejects duplicate phone numbers (409)
-- [ ] **REG-05**: Registration enforces minimum age (18+)
-- [ ] **REG-06**: Registration rate limited (3/hour per IP)
-- [ ] **REG-07**: 6-digit verification code generated and stored on registration
-- [ ] **REG-08**: Verification email sent after successful registration
+- [x] **REG-01**: User can register with email, phone, password, and birthdate
+- [x] **REG-02**: Registration validates all input fields (DTO validation)
+- [x] **REG-03**: Registration rejects duplicate email addresses (409)
+- [x] **REG-04**: Registration rejects duplicate phone numbers (409)
+- [x] **REG-05**: Registration enforces minimum age (18+)
+- [x] **REG-06**: Registration rate limited (3/hour per IP)
+- [x] **REG-07**: 6-digit verification code generated and stored on registration
+- [x] **REG-08**: Verification email sent after successful registration
 
 ### Email Verification
 
-- [ ] **VERIFY-01**: User can verify email with 6-digit code
-- [ ] **VERIFY-02**: Verification code expires after 15 minutes
-- [ ] **VERIFY-03**: Verification fails after 5 incorrect attempts
-- [ ] **VERIFY-04**: Successful verification marks user as verified and returns JWT tokens
-- [ ] **VERIFY-05**: User can request new verification code (invalidates old codes)
-- [ ] **VERIFY-06**: Resend verification rate limited (3/hour per email, 60s between requests)
+- [x] **VERIFY-01**: User can verify email with 6-digit code
+- [x] **VERIFY-02**: Verification code expires after 15 minutes
+- [x] **VERIFY-03**: Verification fails after 5 incorrect attempts
+- [x] **VERIFY-04**: Successful verification marks user as verified and returns JWT tokens
+- [x] **VERIFY-05**: User can request new verification code (invalidates old codes)
+- [x] **VERIFY-06**: Resend verification rate limited (3/hour per email, 60s between requests)
 
 ### Login
 
@@ -194,20 +194,20 @@ Deferred to future release. Tracked but not in current roadmap.
 | ERR-03 | Phase 2 | Complete |
 | ERR-04 | Phase 2 | Complete |
 | ERR-05 | Phase 2 | Complete |
-| REG-01 | Phase 3 | Pending |
-| REG-02 | Phase 3 | Pending |
-| REG-03 | Phase 3 | Pending |
-| REG-04 | Phase 3 | Pending |
-| REG-05 | Phase 3 | Pending |
-| REG-06 | Phase 3 | Pending |
-| REG-07 | Phase 3 | Pending |
-| REG-08 | Phase 3 | Pending |
-| VERIFY-01 | Phase 3 | Pending |
-| VERIFY-02 | Phase 3 | Pending |
-| VERIFY-03 | Phase 3 | Pending |
-| VERIFY-04 | Phase 3 | Pending |
-| VERIFY-05 | Phase 3 | Pending |
-| VERIFY-06 | Phase 3 | Pending |
+| REG-01 | Phase 3 | Complete |
+| REG-02 | Phase 3 | Complete |
+| REG-03 | Phase 3 | Complete |
+| REG-04 | Phase 3 | Complete |
+| REG-05 | Phase 3 | Complete |
+| REG-06 | Phase 3 | Complete |
+| REG-07 | Phase 3 | Complete |
+| REG-08 | Phase 3 | Complete |
+| VERIFY-01 | Phase 3 | Complete |
+| VERIFY-02 | Phase 3 | Complete |
+| VERIFY-03 | Phase 3 | Complete |
+| VERIFY-04 | Phase 3 | Complete |
+| VERIFY-05 | Phase 3 | Complete |
+| VERIFY-06 | Phase 3 | Complete |
 | LOGIN-01 | Phase 4 | Pending |
 | LOGIN-02 | Phase 4 | Pending |
 | LOGIN-03 | Phase 4 | Pending |
