@@ -54,25 +54,25 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Login
 
-- [ ] **LOGIN-01**: User can login with email and password
-- [ ] **LOGIN-02**: Login requires email verification
-- [ ] **LOGIN-03**: Login returns user info and JWT tokens
-- [ ] **LOGIN-04**: Failed login attempts tracked (max 5 per 15 minutes)
-- [ ] **LOGIN-05**: Account temporarily locked after 5 failed attempts
-- [ ] **LOGIN-06**: Login errors don't reveal whether email exists (generic message)
-- [ ] **LOGIN-07**: "Remember me" option extends refresh token expiry (30 days vs 7 days)
+- [x] **LOGIN-01**: User can login with email and password
+- [x] **LOGIN-02**: Login requires email verification
+- [x] **LOGIN-03**: Login returns user info and JWT tokens
+- [x] **LOGIN-04**: Failed login attempts tracked (max 5 per 15 minutes)
+- [x] **LOGIN-05**: Account temporarily locked after 5 failed attempts
+- [x] **LOGIN-06**: Login errors don't reveal whether email exists (generic message)
+- [x] **LOGIN-07**: "Remember me" option extends refresh token expiry (30 days vs 7 days)
 
 ### Logout
 
-- [ ] **LOGOUT-01**: User can logout (revokes refresh token)
-- [ ] **LOGOUT-02**: Revoked tokens rejected on subsequent requests
+- [x] **LOGOUT-01**: User can logout (revokes refresh token)
+- [x] **LOGOUT-02**: Revoked tokens rejected on subsequent requests
 
 ### Token Refresh
 
-- [ ] **REFRESH-01**: User can refresh tokens with valid refresh token
-- [ ] **REFRESH-02**: Old refresh token invalidated after rotation
-- [ ] **REFRESH-03**: Expired refresh tokens return 401
-- [ ] **REFRESH-04**: Refresh endpoint rate limited (10/minute)
+- [x] **REFRESH-01**: User can refresh tokens with valid refresh token
+- [x] **REFRESH-02**: Old refresh token invalidated after rotation
+- [x] **REFRESH-03**: Expired refresh tokens return 401
+- [x] **REFRESH-04**: Refresh endpoint rate limited (10/minute)
 
 ### Password Reset
 
@@ -208,19 +208,19 @@ Deferred to future release. Tracked but not in current roadmap.
 | VERIFY-04 | Phase 3 | Complete |
 | VERIFY-05 | Phase 3 | Complete |
 | VERIFY-06 | Phase 3 | Complete |
-| LOGIN-01 | Phase 4 | Pending |
-| LOGIN-02 | Phase 4 | Pending |
-| LOGIN-03 | Phase 4 | Pending |
-| LOGIN-04 | Phase 4 | Pending |
-| LOGIN-05 | Phase 4 | Pending |
-| LOGIN-06 | Phase 4 | Pending |
-| LOGIN-07 | Phase 4 | Pending |
-| LOGOUT-01 | Phase 4 | Pending |
-| LOGOUT-02 | Phase 4 | Pending |
-| REFRESH-01 | Phase 4 | Pending |
-| REFRESH-02 | Phase 4 | Pending |
-| REFRESH-03 | Phase 4 | Pending |
-| REFRESH-04 | Phase 4 | Pending |
+| LOGIN-01 | Phase 4 | Complete |
+| LOGIN-02 | Phase 4 | Complete |
+| LOGIN-03 | Phase 4 | Complete |
+| LOGIN-04 | Phase 4 | Complete |
+| LOGIN-05 | Phase 4 | Complete |
+| LOGIN-06 | Phase 4 | Complete |
+| LOGIN-07 | Phase 4 | Complete |
+| LOGOUT-01 | Phase 4 | Complete |
+| LOGOUT-02 | Phase 4 | Complete |
+| REFRESH-01 | Phase 4 | Complete |
+| REFRESH-02 | Phase 4 | Complete |
+| REFRESH-03 | Phase 4 | Complete |
+| REFRESH-04 | Phase 4 | Complete |
 | RESET-01 | Phase 5 | Pending |
 | RESET-02 | Phase 5 | Pending |
 | RESET-03 | Phase 5 | Pending |
