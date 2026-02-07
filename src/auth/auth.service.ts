@@ -11,6 +11,8 @@ import { VerifyCodeDto } from './dto/verify-code.dto';
 import { ResendVerificationDto } from './dto/resend-verification.dto';
 import { LoginDto } from './dto/login.dto';
 import { LoginResponseDto } from './dto/login-response.dto';
+import { RefreshTokenDto } from './dto/refresh-token.dto';
+import { TokenPair } from '../jwt/dto/token-payload.dto';
 import {
   InvalidCredentialsException,
   AccountLockedException,
@@ -225,6 +227,21 @@ export class AuthService {
         lastName: user.lastName,
       },
     };
+  }
+
+  async refreshTokens(dto: RefreshTokenDto): Promise<TokenPair> {
+    return this.jwt.rotateTokens(dto.refreshToken);
+  }
+
+  async logout(refreshToken: string): Promise<{ message: string }> {
+    try {
+      await this.jwt.revokeToken(refreshToken);
+      this.logger.info('User logged out');
+    } catch {
+      // Token may not exist or already be revoked -- that's fine
+      this.logger.warn('Logout attempted with invalid or already-revoked token');
+    }
+    return { message: 'Logged out successfully' };
   }
 
   private async handleFailedLogin(user: User): Promise<void> {
