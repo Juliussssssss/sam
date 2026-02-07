@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 3 of 6 (Registration & Verification)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-07 -- Completed 03-01-PLAN.md (Registration Endpoint)
+Last activity: 2026-02-07 -- Completed 03-02-PLAN.md (Email Verification Endpoint)
 
-Progress: [███████████████░] 11/12 plans (92%)
+Progress: [████████████████] 12/12 plans (100%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: 5.5 minutes
-- Total execution time: 1.02 hours
+- Total execution time: 1.12 hours
 
 **By Phase:**
 
@@ -29,11 +29,11 @@ Progress: [███████████████░] 11/12 plans (92%)
 |-------|-------|-------|----------|
 | 01-foundation | 6 | 33 min | 5.5 min |
 | 02-infrastructure | 4 | 25 min | 6.3 min |
-| 03-registration | 1 | 6 min | 6.0 min |
+| 03-registration | 2 | 12 min | 6.0 min |
 
 **Recent Trend:**
-- Last 6 plans: 01-06 (4m), 02-01 (6m), 02-02 (10m), 02-03 (4m), 02-04 (5m), 03-01 (6m)
-- Trend: Phase 3 started - registration endpoint complete
+- Last 6 plans: 02-01 (6m), 02-02 (10m), 02-03 (4m), 02-04 (5m), 03-01 (6m), 03-02 (6m)
+- Trend: Phase 3 registration flow progressing - verification endpoint complete
 
 *Updated after each plan completion*
 
@@ -86,6 +86,11 @@ Recent decisions affecting current work:
 - No tokens on registration enforces email verification flow (03-01)
 - Registration rate limited to 3/hour per IP (03-01)
 - nest-cli.json assets outDir must be dist/src to match __dirname in compiled code (03-01)
+- Return JWT tokens immediately on successful verification for frictionless onboarding (03-02)
+- 5 consecutive wrong verification attempts triggers lockout requiring resend (03-02)
+- Resend verification invalidates old code and resets attempt counter (03-02)
+- Resend rate limited to 3/hour, verify rate limited to 5/minute (dual rate limiting) (03-02)
+- Anti-enumeration: resend returns identical response for existing/nonexistent emails (03-02)
 
 ### Pending Todos
 
@@ -97,8 +102,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07 02:18 UTC
-Stopped at: Completed 03-01-PLAN.md (Registration Endpoint)
+Last session: 2026-02-07 00:30 UTC
+Stopped at: Completed 03-02-PLAN.md (Email Verification Endpoint)
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
@@ -113,4 +118,5 @@ All infrastructure plans complete:
 
 **Phase 3 (Registration & Verification) In Progress:**
 - 03-01: Registration endpoint (POST /auth/register) complete - DTO validation, @MinAge decorator, duplicate detection, verification code generation, rate limiting
-- Next: 03-02 Email verification endpoint
+- 03-02: Email verification endpoint (POST /auth/verify, POST /auth/resend-verification) complete - code validation, attempt limiting, token issuance, anti-enumeration
+- Next: 03-03 Password reset flow or Phase 04 Login endpoint
