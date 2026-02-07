@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 4 of 6 (Login & Session)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-02-07 -- Completed 04-01-PLAN.md (Login endpoint)
+Last activity: 2026-02-07 -- Completed 04-02-PLAN.md (Token refresh and logout)
 
-Progress: [█████████████████░░] 13/15 plans (87%)
+Progress: [██████████████████░] 14/15 plans (93%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 13
+- Total plans completed: 14
 - Average duration: 5.6 minutes
-- Total execution time: 1.23 hours
+- Total execution time: 1.28 hours
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [█████████████████░░] 13/15 plan
 | 01-foundation | 6 | 33 min | 5.5 min |
 | 02-infrastructure | 4 | 25 min | 6.3 min |
 | 03-registration | 2 | 12 min | 6.0 min |
-| 04-login-session | 1 | 7 min | 7.0 min |
+| 04-login-session | 2 | 12 min | 6.0 min |
 
 **Recent Trend:**
-- Last 6 plans: 02-02 (10m), 02-03 (4m), 02-04 (5m), 03-01 (6m), 03-02 (6m), 04-01 (7m)
-- Trend: Phase 4 started - login endpoint with comprehensive security (brute-force, enumeration prevention)
+- Last 6 plans: 02-03 (4m), 02-04 (5m), 03-01 (6m), 03-02 (6m), 04-01 (7m), 04-02 (5m)
+- Trend: Phase 4 progressing - session management endpoints with token rotation and graceful logout
 
 *Updated after each plan completion*
 
@@ -99,6 +99,10 @@ Recent decisions affecting current work:
 - Remember-me extends refresh token from 7d to 30d via customTtl parameter in generateRefreshToken() (04-01)
 - Login rate limited to 5/min per IP for brute-force protection (04-01)
 - Successful login resets all failure counters (failedLoginAttempts, lastFailedLogin, isLocked, lockExpiry) (04-01)
+- Refresh endpoint delegates directly to jwt.rotateTokens() with no additional logic (thin service layer) (04-02)
+- Logout wraps jwt.revokeToken() in try/catch for graceful handling of invalid/revoked tokens (04-02)
+- Logout always returns success message regardless of token validity (prevents enumeration) (04-02)
+- Refresh rate limited to 10/min per IP (more permissive than login for automated client refresh) (04-02)
 
 ### Pending Todos
 
@@ -110,8 +114,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07 07:53 UTC
-Stopped at: Completed 04-01-PLAN.md (Login endpoint)
+Last session: 2026-02-07 08:02 UTC
+Stopped at: Completed 04-02-PLAN.md (Token refresh and logout)
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
@@ -131,4 +135,5 @@ End-to-end registration flow verified (5/5 must-haves):
 
 **Phase 4 (Login & Session) In Progress:**
 - 04-01: Login endpoint (POST /auth/login) COMPLETE - Timing-safe enumeration prevention, brute-force protection, remember-me
-- Next: 04-02 Token refresh, 04-03 Logout
+- 04-02: Token refresh and logout endpoints COMPLETE - Token rotation with reuse detection, graceful logout
+- Next: 04-03 (if exists) or Phase 5
