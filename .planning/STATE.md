@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: 2 of 6 (Infrastructure)
-Plan: 4 of 4 in current phase
-Status: Phase verified (5/5 must-haves)
-Last activity: 2026-02-06 -- Completed Phase 2 Infrastructure (all 4 plans verified)
+Phase: 3 of 6 (Registration & Verification)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-02-07 -- Completed 03-01-PLAN.md (Registration Endpoint)
 
-Progress: [██████████████] 10/10 plans (100%)
+Progress: [███████████████░] 11/12 plans (92%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
+- Total plans completed: 11
 - Average duration: 5.5 minutes
-- Total execution time: 0.92 hours
+- Total execution time: 1.02 hours
 
 **By Phase:**
 
@@ -29,10 +29,11 @@ Progress: [██████████████] 10/10 plans (100%)
 |-------|-------|-------|----------|
 | 01-foundation | 6 | 33 min | 5.5 min |
 | 02-infrastructure | 4 | 25 min | 6.3 min |
+| 03-registration | 1 | 6 min | 6.0 min |
 
 **Recent Trend:**
-- Last 6 plans: 01-05 (10m), 01-06 (4m), 02-01 (6m), 02-02 (10m), 02-03 (4m), 02-04 (5m)
-- Trend: Phase 2 complete - consistent infrastructure setup times
+- Last 6 plans: 01-06 (4m), 02-01 (6m), 02-02 (10m), 02-03 (4m), 02-04 (5m), 03-01 (6m)
+- Trend: Phase 3 started - registration endpoint complete
 
 *Updated after each plan completion*
 
@@ -79,6 +80,12 @@ Recent decisions affecting current work:
 - Ukrainian-language email templates for all auth flows (02-04)
 - Empty string defaults for SMTP env vars (app starts without email config) (02-04)
 - Job cleanup strategy: removeOnComplete=100, removeOnFail=500 (02-04)
+- Custom @MinAge validator decorator for reusable age verification (03-01)
+- Generic 409 message for duplicates prevents email/phone enumeration (03-01)
+- 6-digit verification codes with 15-minute expiry (03-01)
+- No tokens on registration enforces email verification flow (03-01)
+- Registration rate limited to 3/hour per IP (03-01)
+- nest-cli.json assets outDir must be dist/src to match __dirname in compiled code (03-01)
 
 ### Pending Todos
 
@@ -90,18 +97,20 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-06 19:29 UTC
-Stopped at: Completed 02-04-PLAN.md (Async Email Delivery Pipeline) - Phase 2 COMPLETE
+Last session: 2026-02-07 02:18 UTC
+Stopped at: Completed 03-01-PLAN.md (Registration Endpoint)
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
 All foundational infrastructure ready. All JWT verification criteria (JWT-01 through JWT-07) passing.
 
-**Phase 2 (Infrastructure) COMPLETE:**
+**Phase 2 (Infrastructure) Complete:**
 All infrastructure plans complete:
 - 02-01: Structured logging with Pino
 - 02-02: Redis-backed rate limiting with BullMQ
 - 02-03: Global exception handling with custom auth exceptions
 - 02-04: Async email delivery with Ukrainian templates
 
-Ready to begin Phase 3 (Registration & Verification).
+**Phase 3 (Registration & Verification) In Progress:**
+- 03-01: Registration endpoint (POST /auth/register) complete - DTO validation, @MinAge decorator, duplicate detection, verification code generation, rate limiting
+- Next: 03-02 Email verification endpoint
