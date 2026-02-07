@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: 3 of 6 (Registration)
-Plan: 2 of 2 in current phase
-Status: Phase verified (5/5 must-haves)
-Last activity: 2026-02-07 -- Completed Phase 3 Registration (all 2 plans verified)
+Phase: 4 of 6 (Login & Session)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-02-07 -- Completed 04-01-PLAN.md (Login endpoint)
 
-Progress: [████████████████] 12/12 plans (100%)
+Progress: [█████████████████░░] 13/15 plans (87%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: 5.5 minutes
-- Total execution time: 1.12 hours
+- Total plans completed: 13
+- Average duration: 5.6 minutes
+- Total execution time: 1.23 hours
 
 **By Phase:**
 
@@ -30,10 +30,11 @@ Progress: [████████████████] 12/12 plans (100%)
 | 01-foundation | 6 | 33 min | 5.5 min |
 | 02-infrastructure | 4 | 25 min | 6.3 min |
 | 03-registration | 2 | 12 min | 6.0 min |
+| 04-login-session | 1 | 7 min | 7.0 min |
 
 **Recent Trend:**
-- Last 6 plans: 02-01 (6m), 02-02 (10m), 02-03 (4m), 02-04 (5m), 03-01 (6m), 03-02 (6m)
-- Trend: Phase 3 complete - consistent 6min delivery for registration endpoints
+- Last 6 plans: 02-02 (10m), 02-03 (4m), 02-04 (5m), 03-01 (6m), 03-02 (6m), 04-01 (7m)
+- Trend: Phase 4 started - login endpoint with comprehensive security (brute-force, enumeration prevention)
 
 *Updated after each plan completion*
 
@@ -91,6 +92,13 @@ Recent decisions affecting current work:
 - Resend verification invalidates old code and resets attempt counter (03-02)
 - Resend rate limited to 3/hour, verify rate limited to 5/minute (dual rate limiting) (03-02)
 - Anti-enumeration: resend returns identical response for existing/nonexistent emails (03-02)
+- Timing-safe enumeration prevention via dummy bcrypt hash for non-existent users (04-01)
+- Unverified accounts return 'Invalid credentials' (not EmailNotVerifiedException) to prevent enumeration (04-01)
+- Sliding window brute-force protection: 5 failures within 15 minutes locks account for 15 minutes (04-01)
+- Lock check happens BEFORE verification/password checks (locked accounts get locked message) (04-01)
+- Remember-me extends refresh token from 7d to 30d via customTtl parameter in generateRefreshToken() (04-01)
+- Login rate limited to 5/min per IP for brute-force protection (04-01)
+- Successful login resets all failure counters (failedLoginAttempts, lastFailedLogin, isLocked, lockExpiry) (04-01)
 
 ### Pending Todos
 
@@ -102,8 +110,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07 02:35 UTC
-Stopped at: Completed Phase 3 Registration (03-01, 03-02) - First complete end-to-end auth flow
+Last session: 2026-02-07 07:53 UTC
+Stopped at: Completed 04-01-PLAN.md (Login endpoint)
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
@@ -116,9 +124,11 @@ All infrastructure plans complete:
 - 02-03: Global exception handling with custom auth exceptions
 - 02-04: Async email delivery with Ukrainian templates
 
-**Phase 3 (Registration) COMPLETE:**
+**Phase 3 (Registration) Complete:**
 End-to-end registration flow verified (5/5 must-haves):
 - 03-01: Registration endpoint (POST /auth/register) with @MinAge decorator, P2002 handling, 6-digit codes
 - 03-02: Verification endpoints (POST /auth/verify, POST /auth/resend-verification) with attempt limiting, JWT issuance
 
-Ready to begin Phase 4 (Login & Session).
+**Phase 4 (Login & Session) In Progress:**
+- 04-01: Login endpoint (POST /auth/login) COMPLETE - Timing-safe enumeration prevention, brute-force protection, remember-me
+- Next: 04-02 Token refresh, 04-03 Logout
