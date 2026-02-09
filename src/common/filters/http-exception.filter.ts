@@ -1,10 +1,4 @@
-import {
-  ExceptionFilter,
-  Catch,
-  ArgumentsHost,
-  HttpException,
-  Injectable,
-} from '@nestjs/common';
+import { ExceptionFilter, Catch, ArgumentsHost, HttpException, Injectable } from '@nestjs/common';
 import { Response, Request } from 'express';
 import { PinoLogger } from 'nestjs-pino';
 
@@ -29,10 +23,7 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     if (typeof exceptionResponse === 'string') {
       message = exceptionResponse;
-    } else if (
-      typeof exceptionResponse === 'object' &&
-      'message' in exceptionResponse
-    ) {
+    } else if (typeof exceptionResponse === 'object' && 'message' in exceptionResponse) {
       message = (exceptionResponse as any).message;
     } else {
       message = 'An error occurred';

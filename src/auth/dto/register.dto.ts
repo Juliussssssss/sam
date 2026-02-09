@@ -1,11 +1,4 @@
-import {
-  IsEmail,
-  IsString,
-  Matches,
-  MinLength,
-  IsDate,
-  IsNotEmpty,
-} from 'class-validator';
+import { IsEmail, IsString, Matches, MinLength, IsDate, IsNotEmpty } from 'class-validator';
 import { Type } from 'class-transformer';
 import { MinAge } from '../decorators/min-age.decorator';
 
@@ -24,8 +17,7 @@ export class RegisterDto {
   @IsString()
   @MinLength(8)
   @Matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])/, {
-    message:
-      'Password must contain lowercase, uppercase, number, and special character',
+    message: 'Password must contain lowercase, uppercase, number, and special character',
   })
   password: string;
 

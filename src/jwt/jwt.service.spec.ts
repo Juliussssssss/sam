@@ -136,17 +136,14 @@ owIDAQAB
     });
 
     it('should throw UnauthorizedException for invalid signature', () => {
-      const fakeToken = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEyMyIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSJ9.fake-signature';
+      const fakeToken =
+        'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyLTEyMyIsImVtYWlsIjoidGVzdEBleGFtcGxlLmNvbSJ9.fake-signature';
 
-      expect(() => service.validateAccessToken(fakeToken)).toThrow(
-        UnauthorizedException,
-      );
+      expect(() => service.validateAccessToken(fakeToken)).toThrow(UnauthorizedException);
     });
 
     it('should throw UnauthorizedException for malformed token', () => {
-      expect(() => service.validateAccessToken('not-a-jwt')).toThrow(
-        UnauthorizedException,
-      );
+      expect(() => service.validateAccessToken('not-a-jwt')).toThrow(UnauthorizedException);
     });
   });
 
@@ -372,9 +369,7 @@ owIDAQAB
 
       mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
 
-      await expect(service.rotateTokens(oldToken)).rejects.toThrow(
-        UnauthorizedException,
-      );
+      await expect(service.rotateTokens(oldToken)).rejects.toThrow(UnauthorizedException);
     });
   });
 
@@ -415,9 +410,7 @@ owIDAQAB
       mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
       mockPrismaService.refreshToken.updateMany.mockResolvedValue({ count: 2 });
 
-      await expect(service.rotateTokens(oldToken)).rejects.toThrow(
-        UnauthorizedException,
-      );
+      await expect(service.rotateTokens(oldToken)).rejects.toThrow(UnauthorizedException);
 
       expect(mockPrismaService.refreshToken.updateMany).toHaveBeenCalledWith({
         where: { familyId, revokedAt: null },
@@ -461,9 +454,7 @@ owIDAQAB
       mockPrismaService.refreshToken.findUnique.mockResolvedValue(storedToken);
       mockPrismaService.refreshToken.updateMany.mockResolvedValue({ count: 2 });
 
-      await expect(service.rotateTokens(oldToken)).rejects.toThrow(
-        'Token reuse detected',
-      );
+      await expect(service.rotateTokens(oldToken)).rejects.toThrow('Token reuse detected');
     });
 
     it('should throw for token not found in database', async () => {
@@ -471,9 +462,7 @@ owIDAQAB
 
       mockPrismaService.refreshToken.findUnique.mockResolvedValue(null);
 
-      await expect(service.rotateTokens(nonexistentToken)).rejects.toThrow(
-        'Invalid refresh token',
-      );
+      await expect(service.rotateTokens(nonexistentToken)).rejects.toThrow('Invalid refresh token');
 
       expect(mockPrismaService.refreshToken.updateMany).not.toHaveBeenCalled();
     });

@@ -8,9 +8,7 @@ export class CustomThrottlerGuard extends ThrottlerGuard {
     return req.ip;
   }
 
-  protected async throwThrottlingException(
-    context: ExecutionContext,
-  ): Promise<void> {
+  protected async throwThrottlingException(context: ExecutionContext): Promise<void> {
     throw new ThrottlerException();
   }
 }

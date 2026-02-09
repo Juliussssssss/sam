@@ -1,9 +1,4 @@
-import {
-  ExceptionFilter,
-  Catch,
-  ArgumentsHost,
-  Injectable,
-} from '@nestjs/common';
+import { ExceptionFilter, Catch, ArgumentsHost, Injectable } from '@nestjs/common';
 import { Response, Request } from 'express';
 import { PinoLogger } from 'nestjs-pino';
 
@@ -33,8 +28,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     // Extract error details for logging
     const errorName = exception instanceof Error ? exception.name : 'Unknown';
-    const errorMessage =
-      exception instanceof Error ? exception.message : 'Unknown error';
+    const errorMessage = exception instanceof Error ? exception.message : 'Unknown error';
     const stack = exception instanceof Error ? exception.stack : undefined;
 
     // Log error with sanitized context
@@ -81,9 +75,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
       const sanitized: any = {};
       for (const [key, value] of Object.entries(obj)) {
         // Check if key is sensitive
-        const isSensitive = this.sensitiveKeys.some(
-          (sensitiveKey) =>
-            key.toLowerCase().includes(sensitiveKey.toLowerCase()),
+        const isSensitive = this.sensitiveKeys.some((sensitiveKey) =>
+          key.toLowerCase().includes(sensitiveKey.toLowerCase()),
         );
 
         if (isSensitive) {

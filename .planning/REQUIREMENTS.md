@@ -78,7 +78,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **RESET-01**: User can request password reset by email
 - [ ] **RESET-02**: Password reset doesn't reveal whether email exists
-- [ ] **RESET-03**: Password reset rate limited (3/hour per email)
+- [ ] **RESET-03**: Password reset rate limited (3/hour per IP)
 - [ ] **RESET-04**: 6-digit reset code sent via email (15min expiry)
 - [ ] **RESET-05**: User can verify reset code and receive one-time reset token
 - [ ] **RESET-06**: Reset token valid for 1 hour, single use only

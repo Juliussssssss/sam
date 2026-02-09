@@ -62,17 +62,11 @@ export class AuthService {
       this.logger.info({ userId: user.id }, 'User registered successfully');
 
       return {
-        message:
-          'Registration successful. Please check your email for the verification code.',
+        message: 'Registration successful. Please check your email for the verification code.',
       };
     } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
-      ) {
-        throw new ConflictException(
-          'An account with this information already exists',
-        );
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        throw new ConflictException('An account with this information already exists');
       }
       throw error;
     }
@@ -253,9 +247,8 @@ export class AuthService {
     const windowStart = new Date(now.getTime() - 15 * 60 * 1000); // 15 minutes ago
 
     // Sliding window: reset counter if last failure was outside window
-    const recentFailures = user.lastFailedLogin && user.lastFailedLogin > windowStart
-      ? user.failedLoginAttempts + 1
-      : 1;
+    const recentFailures =
+      user.lastFailedLogin && user.lastFailedLogin > windowStart ? user.failedLoginAttempts + 1 : 1;
 
     const shouldLock = recentFailures >= 5;
 
@@ -343,7 +336,9 @@ export class AuthService {
     return { resetToken };
   }
 
-  async resetPassword(dto: ResetPasswordDto): Promise<{ accessToken: string; refreshToken: string }> {
+  async resetPassword(
+    dto: ResetPasswordDto,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
     const user = await this.prisma.user.findFirst({
       where: { resetToken: dto.resetToken },
     });

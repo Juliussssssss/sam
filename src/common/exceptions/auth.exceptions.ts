@@ -15,9 +15,7 @@ export class InvalidCredentialsException extends HttpException {
  * No timing or count info to prevent timing attacks.
  */
 export class AccountLockedException extends HttpException {
-  constructor(
-    message: string = 'Account temporarily locked. Please try again later.',
-  ) {
+  constructor(message: string = 'Account temporarily locked. Please try again later.') {
     super(message, HttpStatus.FORBIDDEN);
   }
 }
