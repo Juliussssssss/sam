@@ -48,3 +48,12 @@ export class TokenReusedException extends HttpException {
     super(message, HttpStatus.UNAUTHORIZED);
   }
 }
+
+/**
+ * Thrown when a password reset token is invalid, expired, or already used.
+ */
+export class InvalidResetTokenException extends HttpException {
+  constructor(message: string = 'Invalid or expired reset token') {
+    super(message, HttpStatus.BAD_REQUEST);
+  }
+}
