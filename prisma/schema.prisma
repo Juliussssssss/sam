@@ -24,6 +24,13 @@ model User {
   verificationCodeExpiry DateTime?
   verificationAttempts Int @default(0)
 
+  // Password Reset
+  resetCode          String?
+  resetCodeExpiry    DateTime?
+  resetToken         String?   @unique
+  resetTokenExpiry   DateTime?
+  resetTokenUsed     Boolean   @default(false)
+
   // Account status
   isLocked      Boolean  @default(false)
   lockExpiry    DateTime?
