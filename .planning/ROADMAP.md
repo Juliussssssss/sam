@@ -159,7 +159,11 @@ Plans:
   4. Interactive Swagger UI accessible at /api/docs with "try it out" functionality
   5. Authentication/authorization requirements clearly documented (which endpoints need Bearer token, which are public)
 
-**Plans:** TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 06-01-PLAN.md — Swagger setup (read-only UI at /api/docs) and OpenAPI decorators on all DTOs
+- [ ] 06-02-PLAN.md — OpenAPI decorators on all controller endpoints (tags, descriptions, responses, security notes)
 
 ---
 
