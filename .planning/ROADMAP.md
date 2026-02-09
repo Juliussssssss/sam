@@ -2,7 +2,7 @@
 
 ## Overview
 
-The SAM Auth Backend ships in six sequential phases. Phases 1-2 lay the technical foundation: project scaffolding, core security primitives (JWT, bcrypt), and cross-cutting services (rate limiting, email, error handling). Phases 3-5 each deliver one complete user-facing auth flow -- registration with verification, login with session management, and password reset -- building on that foundation. Phase 6 closes the loop with unit tests and coverage validation across every service built in the prior phases.
+The SAM Auth Backend ships in six sequential phases. Phases 1-2 lay the technical foundation: project scaffolding, core security primitives (JWT, bcrypt), and cross-cutting services (rate limiting, email, error handling). Phases 3-5 each deliver one complete user-facing auth flow -- registration with verification, login with session management, and password reset -- building on that foundation. Phase 6 closes the loop with OpenAPI/Swagger documentation, providing interactive API docs for all auth endpoints.
 
 ## Phases
 
@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: Registration** - End-to-end signup with email verification
 - [x] **Phase 4: Login & Session** - Login, token refresh, and logout flows
 - [x] **Phase 5: Password Reset** - Full forgot-password flow with session invalidation
-- [ ] **Phase 6: Testing** - Unit tests and 80% coverage across all auth modules
+- [ ] **Phase 6: API Documentation** - OpenAPI/Swagger documentation for all auth endpoints
 
 ## Phase Details
 
@@ -144,20 +144,20 @@ Plans:
 
 ---
 
-### Phase 6: Testing
+### Phase 6: API Documentation
 
-**Goal:** Every auth service and controller built in Phases 1-5 has unit-test coverage; the suite meets the 80% threshold and runs automatically in CI.
+**Goal:** All auth endpoints are documented with OpenAPI/Swagger specifications; interactive documentation is accessible at /api/docs for developers to explore and test the API.
 
 **Depends on:** Phases 1-5
 
-**Requirements:** TEST-01, TEST-02, TEST-03, TEST-04, TEST-05, TEST-06
+**Requirements:** DOC-01, DOC-02, DOC-03, DOC-04, DOC-05, DOC-06
 
 **Success Criteria** (what must be TRUE):
-  1. Unit tests for AuthService cover token generation, validation, rotation, and reuse detection -- all pass
-  2. Unit tests for PasswordService cover hashing, timing-safe comparison, and strength validation -- all pass
-  3. Unit tests for all auth controllers cover happy paths and error/edge cases -- all pass
-  4. The coverage report shows 80% or above across all auth modules
-  5. The test suite runs automatically on every commit via CI/CD and blocks on failure
+  1. All 10 auth endpoints have OpenAPI decorators with descriptions, summaries, and tags
+  2. Request DTOs are documented with property descriptions, examples, and validation constraints
+  3. Response schemas documented for success cases (200, 201) and all error cases (400, 401, 409, 429)
+  4. Interactive Swagger UI accessible at /api/docs with "try it out" functionality
+  5. Authentication/authorization requirements clearly documented (which endpoints need Bearer token, which are public)
 
 **Plans:** TBD
 
@@ -175,7 +175,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 3. Registration | 2/2 | ✓ Complete | 2026-02-07 |
 | 4. Login & Session | 2/2 | ✓ Complete | 2026-02-07 |
 | 5. Password Reset | 2/2 | ✓ Complete | 2026-02-09 |
-| 6. Testing | 0/TBD | Not started | - |
+| 6. API Documentation | 0/TBD | Not started | - |
 
 ---
 

@@ -111,14 +111,14 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **ERR-04**: Structured logging (Winston or Pino)
 - [x] **ERR-05**: Custom exception classes for auth errors
 
-### Testing
+### API Documentation
 
-- [ ] **TEST-01**: Unit tests for AuthService (token generation, validation, rotation)
-- [ ] **TEST-02**: Unit tests for PasswordService (hashing, comparison, validation)
-- [ ] **TEST-03**: Unit tests for all auth controllers (happy paths)
-- [ ] **TEST-04**: Unit tests for error cases and edge cases
-- [ ] **TEST-05**: Code coverage meets 80% threshold
-- [ ] **TEST-06**: Tests run in CI/CD pipeline
+- [ ] **DOC-01**: All auth endpoints documented with OpenAPI decorators
+- [ ] **DOC-02**: Request DTOs documented with property descriptions and examples
+- [ ] **DOC-03**: Response schemas documented for all success and error cases
+- [ ] **DOC-04**: Interactive Swagger UI accessible at /api/docs
+- [ ] **DOC-05**: Authentication requirements documented (Bearer token vs public)
+- [ ] **DOC-06**: API documentation matches actual implementation
 
 ## v2 Requirements
 
@@ -139,10 +139,14 @@ Deferred to future release. Tracked but not in current roadmap.
 - **SEC-04**: Content Security Policy configured
 - **SEC-05**: Input sanitization middleware (XSS protection)
 
-### Documentation & Advanced Testing
+### Testing
 
-- **DOC-01**: Swagger/OpenAPI documentation for all endpoints
-- **DOC-02**: Request/response examples for all endpoints
+- **TEST-01**: Unit tests for AuthService (token generation, validation, rotation)
+- **TEST-02**: Unit tests for PasswordService (hashing, comparison, validation)
+- **TEST-03**: Unit tests for all auth controllers (happy paths)
+- **TEST-04**: Unit tests for error cases and edge cases
+- **TEST-05**: Code coverage meets 80% threshold
+- **TEST-06**: Tests run in CI/CD pipeline
 - **TEST-07**: Integration tests for complete auth flows
 - **TEST-08**: Database transaction tests
 - **TEST-09**: Sentry integration for production errors
