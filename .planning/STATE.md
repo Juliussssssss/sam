@@ -9,19 +9,19 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 
 ## Current Position
 
-Phase: 4 of 6 (Login & Session)
-Plan: 2 of 2 in current phase
-Status: Phase verified (15/15 must-haves)
-Last activity: 2026-02-07 -- Completed Phase 4 Login & Session (all 2 plans verified)
+Phase: 5 of 6 (Password Reset)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-09 -- Completed 05-01-PLAN.md
 
-Progress: [████████████████████] 14/14 plans (100%)
+Progress: [███████████████████░] 15/16 plans (93.75%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
-- Average duration: 5.6 minutes
-- Total execution time: 1.28 hours
+- Total plans completed: 15
+- Average duration: 5.3 minutes
+- Total execution time: 1.36 hours
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: [████████████████████] 14/14 p
 | 02-infrastructure | 4 | 25 min | 6.3 min |
 | 03-registration | 2 | 12 min | 6.0 min |
 | 04-login-session | 2 | 12 min | 6.0 min |
+| 05-password-reset | 1 | 2 min | 2.3 min |
 
 **Recent Trend:**
-- Last 6 plans: 02-03 (4m), 02-04 (5m), 03-01 (6m), 03-02 (6m), 04-01 (7m), 04-02 (5m)
-- Trend: Phase 4 complete - consistent delivery across all auth endpoints
+- Last 6 plans: 02-04 (5m), 03-01 (6m), 03-02 (6m), 04-01 (7m), 04-02 (5m), 05-01 (2m)
+- Trend: Phase 5 started - 05-01 was fast (schema/DTOs only, no service logic)
 
 *Updated after each plan completion*
 
@@ -103,6 +104,11 @@ Recent decisions affecting current work:
 - Logout wraps jwt.revokeToken() in try/catch for graceful handling of invalid/revoked tokens (04-02)
 - Logout always returns success message regardless of token validity (prevents enumeration) (04-02)
 - Refresh rate limited to 10/min per IP (more permissive than login for automated client refresh) (04-02)
+- Reset code mirrors verification code pattern: 6-digit numeric with 15-minute expiry (05-01)
+- Reset token is unique UUID with 1-hour expiry window (05-01)
+- resetTokenUsed flag prevents token reuse while keeping audit trail (05-01)
+- InvalidResetTokenException uses 400 BAD_REQUEST (not 401) since reset tokens are not auth tokens (05-01)
+- Password validation in ResetPasswordDto matches RegisterDto exactly (05-01)
 
 ### Pending Todos
 
@@ -114,8 +120,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-07
-Stopped at: Phase 4 (Login & Session) verification complete
+Last session: 2026-02-09
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
@@ -138,4 +144,5 @@ Complete session management lifecycle verified (15/15 must-haves):
 - 04-01: Login endpoint (POST /auth/login) with timing-safe enumeration prevention, brute-force protection, remember-me
 - 04-02: Token refresh and logout endpoints with rotation, reuse detection, graceful revocation
 
-**Next:** Phase 5 (Password Reset)
+**Phase 5 (Password Reset) In Progress:**
+- 05-01: Password reset schema & DTOs (Prisma fields, validation DTOs, custom exception) - COMPLETE
