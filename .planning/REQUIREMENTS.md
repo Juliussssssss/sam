@@ -113,12 +113,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### API Documentation
 
-- [ ] **DOC-01**: All auth endpoints documented with OpenAPI decorators
-- [ ] **DOC-02**: Request DTOs documented with property descriptions and examples
-- [ ] **DOC-03**: Response schemas documented for all success and error cases
-- [ ] **DOC-04**: Interactive Swagger UI accessible at /api/docs
-- [ ] **DOC-05**: Authentication requirements documented (Bearer token vs public)
-- [ ] **DOC-06**: API documentation matches actual implementation
+- [x] **DOC-01**: All auth endpoints documented with OpenAPI decorators
+- [x] **DOC-02**: Request DTOs documented with property descriptions and examples
+- [x] **DOC-03**: Response schemas documented for all success and error cases
+- [x] **DOC-04**: Interactive Swagger UI accessible at /api/docs
+- [x] **DOC-05**: Authentication requirements documented (Bearer token vs public)
+- [x] **DOC-06**: API documentation matches actual implementation
 
 ## v2 Requirements
 
@@ -225,22 +225,22 @@ Deferred to future release. Tracked but not in current roadmap.
 | REFRESH-02 | Phase 4 | Complete |
 | REFRESH-03 | Phase 4 | Complete |
 | REFRESH-04 | Phase 4 | Complete |
-| RESET-01 | Phase 5 | Pending |
-| RESET-02 | Phase 5 | Pending |
-| RESET-03 | Phase 5 | Pending |
-| RESET-04 | Phase 5 | Pending |
-| RESET-05 | Phase 5 | Pending |
-| RESET-06 | Phase 5 | Pending |
-| RESET-07 | Phase 5 | Pending |
-| RESET-08 | Phase 5 | Pending |
-| RESET-09 | Phase 5 | Pending |
-| RESET-10 | Phase 5 | Pending |
-| TEST-01 | Phase 6 | Pending |
-| TEST-02 | Phase 6 | Pending |
-| TEST-03 | Phase 6 | Pending |
-| TEST-04 | Phase 6 | Pending |
-| TEST-05 | Phase 6 | Pending |
-| TEST-06 | Phase 6 | Pending |
+| RESET-01 | Phase 5 | Complete |
+| RESET-02 | Phase 5 | Complete |
+| RESET-03 | Phase 5 | Complete |
+| RESET-04 | Phase 5 | Complete |
+| RESET-05 | Phase 5 | Complete |
+| RESET-06 | Phase 5 | Complete |
+| RESET-07 | Phase 5 | Complete |
+| RESET-08 | Phase 5 | Complete |
+| RESET-09 | Phase 5 | Complete |
+| RESET-10 | Phase 5 | Complete |
+| DOC-01 | Phase 6 | Complete |
+| DOC-02 | Phase 6 | Complete |
+| DOC-03 | Phase 6 | Complete |
+| DOC-04 | Phase 6 | Complete |
+| DOC-05 | Phase 6 | Complete |
+| DOC-06 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 74 total
