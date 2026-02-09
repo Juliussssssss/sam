@@ -1,5 +1,5 @@
 import { Injectable, ConflictException, BadRequestException } from '@nestjs/common';
-import { randomInt } from 'crypto';
+import { randomInt, randomUUID } from 'crypto';
 import { Prisma, User } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PasswordService } from '../password/password.service';
@@ -13,9 +13,13 @@ import { LoginDto } from './dto/login.dto';
 import { LoginResponseDto } from './dto/login-response.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { TokenPair } from '../jwt/dto/token-payload.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { VerifyResetCodeDto } from './dto/verify-reset-code.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 import {
   InvalidCredentialsException,
   AccountLockedException,
+  InvalidResetTokenException,
 } from '../common/exceptions/auth.exceptions';
 
 @Injectable()
@@ -269,5 +273,124 @@ export class AuthService {
       this.logger.warn({ userId: user.id }, 'Account locked due to failed login attempts');
       throw new AccountLockedException();
     }
+  }
+
+  async requestPasswordReset(dto: ForgotPasswordDto): Promise<{ message: string }> {
+    const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
+
+    // Anti-enumeration: ALWAYS return same message and run timing-safe operation
+    if (!user) {
+      // Timing-safe: run bcrypt hash to match response time of real requests (~200-400ms)
+      await this.password.hash('dummy-password-for-timing-consistency');
+      return { message: 'If the email is registered, a reset code has been sent.' };
+    }
+
+    const code = this.generateVerificationCode(); // Reuse existing 6-digit code generator
+    const expiry = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        resetCode: code,
+        resetCodeExpiry: expiry,
+        // Clear any existing reset token when requesting new code
+        resetToken: null,
+        resetTokenExpiry: null,
+        resetTokenUsed: false,
+      },
+    });
+
+    await this.email.sendPasswordReset(user.email, code);
+
+    this.logger.info({ userId: user.id }, 'Password reset requested');
+
+    return { message: 'If the email is registered, a reset code has been sent.' };
+  }
+
+  async verifyResetCode(dto: VerifyResetCodeDto): Promise<{ resetToken: string }> {
+    const user = await this.prisma.user.findUnique({ where: { email: dto.email } });
+
+    if (!user || !user.resetCode) {
+      throw new BadRequestException('Invalid or expired reset code');
+    }
+
+    if (!user.resetCodeExpiry || new Date() > user.resetCodeExpiry) {
+      throw new BadRequestException('Invalid or expired reset code');
+    }
+
+    if (user.resetCode !== dto.code) {
+      throw new BadRequestException('Invalid or expired reset code');
+    }
+
+    // Generate one-time reset token (UUID)
+    const resetToken = randomUUID();
+    const tokenExpiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        resetToken,
+        resetTokenExpiry: tokenExpiry,
+        resetTokenUsed: false,
+        // Clear code after successful verification
+        resetCode: null,
+        resetCodeExpiry: null,
+      },
+    });
+
+    this.logger.info({ userId: user.id }, 'Reset code verified, token issued');
+
+    return { resetToken };
+  }
+
+  async resetPassword(dto: ResetPasswordDto): Promise<{ accessToken: string; refreshToken: string }> {
+    const user = await this.prisma.user.findFirst({
+      where: { resetToken: dto.resetToken },
+    });
+
+    if (!user) {
+      throw new InvalidResetTokenException();
+    }
+
+    if (user.resetTokenUsed) {
+      throw new InvalidResetTokenException('Reset token has already been used');
+    }
+
+    if (!user.resetTokenExpiry || new Date() > user.resetTokenExpiry) {
+      throw new InvalidResetTokenException('Reset token has expired');
+    }
+
+    // Hash new password
+    const passwordHash = await this.password.hash(dto.newPassword);
+
+    // Mark token as used and update password in single operation
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        passwordHash,
+        resetToken: null,
+        resetTokenExpiry: null,
+        resetTokenUsed: true,
+        // Also reset any account locks (user proved identity via email)
+        failedLoginAttempts: 0,
+        lastFailedLogin: null,
+        isLocked: false,
+        lockExpiry: null,
+      },
+    });
+
+    // Invalidate ALL existing sessions (RESET-08: security requirement)
+    await this.jwt.revokeAllUserTokens(user.id);
+
+    // Auto-login: generate fresh token pair (RESET-09)
+    const accessToken = this.jwt.generateAccessToken(user.id, user.email);
+    const refreshTokenData = await this.jwt.generateRefreshToken(user.id);
+
+    // Send confirmation email (RESET-10)
+    await this.email.sendPasswordChanged(user.email);
+
+    this.logger.info({ userId: user.id }, 'Password reset successful');
+
+    return { accessToken, refreshToken: refreshTokenData.token };
   }
 }
