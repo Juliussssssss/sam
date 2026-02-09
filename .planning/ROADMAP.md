@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: Infrastructure** - Rate limiting, email delivery, and error handling services
 - [x] **Phase 3: Registration** - End-to-end signup with email verification
 - [x] **Phase 4: Login & Session** - Login, token refresh, and logout flows
-- [ ] **Phase 5: Password Reset** - Full forgot-password flow with session invalidation
+- [x] **Phase 5: Password Reset** - Full forgot-password flow with session invalidation
 - [ ] **Phase 6: Testing** - Unit tests and 80% coverage across all auth modules
 
 ## Phase Details
@@ -139,8 +139,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Prisma schema extension (reset fields), DTOs, InvalidResetTokenException
-- [ ] 05-02-PLAN.md — Password reset service methods and controller endpoints (forgot-password, verify-reset-code, reset-password)
+- [x] 05-01-PLAN.md — Prisma schema extension (reset fields), DTOs, InvalidResetTokenException
+- [x] 05-02-PLAN.md — Password reset service methods and controller endpoints (forgot-password, verify-reset-code, reset-password)
 
 ---
 
@@ -174,7 +174,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6
 | 2. Infrastructure | 4/4 | ✓ Complete | 2026-02-06 |
 | 3. Registration | 2/2 | ✓ Complete | 2026-02-07 |
 | 4. Login & Session | 2/2 | ✓ Complete | 2026-02-07 |
-| 5. Password Reset | 0/TBD | Not started | - |
+| 5. Password Reset | 2/2 | ✓ Complete | 2026-02-09 |
 | 6. Testing | 0/TBD | Not started | - |
 
 ---

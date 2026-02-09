@@ -76,16 +76,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Password Reset
 
-- [ ] **RESET-01**: User can request password reset by email
-- [ ] **RESET-02**: Password reset doesn't reveal whether email exists
-- [ ] **RESET-03**: Password reset rate limited (3/hour per IP)
-- [ ] **RESET-04**: 6-digit reset code sent via email (15min expiry)
-- [ ] **RESET-05**: User can verify reset code and receive one-time reset token
-- [ ] **RESET-06**: Reset token valid for 1 hour, single use only
-- [ ] **RESET-07**: User can set new password with reset token
-- [ ] **RESET-08**: Password reset invalidates all existing sessions
-- [ ] **RESET-09**: Password reset auto-logs user in with new tokens
-- [ ] **RESET-10**: Confirmation email sent after password change
+- [x] **RESET-01**: User can request password reset by email
+- [x] **RESET-02**: Password reset doesn't reveal whether email exists
+- [x] **RESET-03**: Password reset rate limited (3/hour per IP)
+- [x] **RESET-04**: 6-digit reset code sent via email (15min expiry)
+- [x] **RESET-05**: User can verify reset code and receive one-time reset token
+- [x] **RESET-06**: Reset token valid for 1 hour, single use only
+- [x] **RESET-07**: User can set new password with reset token
+- [x] **RESET-08**: Password reset invalidates all existing sessions
+- [x] **RESET-09**: Password reset auto-logs user in with new tokens
+- [x] **RESET-10**: Confirmation email sent after password change
 
 ### Rate Limiting
 
