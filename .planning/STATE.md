@@ -10,18 +10,18 @@ See: .planning/PROJECT.md (updated 2026-02-05)
 ## Current Position
 
 Phase: 5 of 6 (Password Reset)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-02-09 -- Completed 05-01-PLAN.md
+Plan: 2 of 2 in current phase
+Status: Phase complete
+Last activity: 2026-02-09 -- Completed Phase 5 Password Reset (all 2 plans complete)
 
-Progress: [███████████████████░] 15/16 plans (93.75%)
+Progress: [████████████████████] 16/16 plans (100%)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 15
-- Average duration: 5.3 minutes
-- Total execution time: 1.36 hours
+- Total plans completed: 16
+- Average duration: 4.9 minutes
+- Total execution time: 1.3 hours
 
 **By Phase:**
 
@@ -31,11 +31,11 @@ Progress: [███████████████████░] 15/16 p
 | 02-infrastructure | 4 | 25 min | 6.3 min |
 | 03-registration | 2 | 12 min | 6.0 min |
 | 04-login-session | 2 | 12 min | 6.0 min |
-| 05-password-reset | 1 | 2 min | 2.3 min |
+| 05-password-reset | 2 | 4 min | 2.2 min |
 
 **Recent Trend:**
-- Last 6 plans: 02-04 (5m), 03-01 (6m), 03-02 (6m), 04-01 (7m), 04-02 (5m), 05-01 (2m)
-- Trend: Phase 5 started - 05-01 was fast (schema/DTOs only, no service logic)
+- Last 6 plans: 03-01 (6m), 03-02 (6m), 04-01 (7m), 04-02 (5m), 05-01 (2m), 05-02 (2m)
+- Trend: Phase 5 complete - both plans were fast (schema/DTOs + service/endpoints)
 
 *Updated after each plan completion*
 
@@ -109,6 +109,11 @@ Recent decisions affecting current work:
 - resetTokenUsed flag prevents token reuse while keeping audit trail (05-01)
 - InvalidResetTokenException uses 400 BAD_REQUEST (not 401) since reset tokens are not auth tokens (05-01)
 - Password validation in ResetPasswordDto matches RegisterDto exactly (05-01)
+- Timing-safe dummy hash prevents timing attacks on forgot-password endpoint (05-02)
+- Identical error messages for verifyResetCode prevent email enumeration (05-02)
+- Session invalidation happens BEFORE token generation for security (05-02)
+- Account lock cleared on password reset (user proved identity via email) (05-02)
+- Password reset rate limiting: 3/hr forgot-password, 5/min verify/reset (05-02)
 
 ### Pending Todos
 
@@ -121,7 +126,7 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-09
-Stopped at: Completed 05-01-PLAN.md
+Stopped at: Completed Phase 5 Password Reset (all 2 plans complete)
 Resume file: None
 
 **Phase 1 (Foundation) Complete:**
@@ -144,5 +149,9 @@ Complete session management lifecycle verified (15/15 must-haves):
 - 04-01: Login endpoint (POST /auth/login) with timing-safe enumeration prevention, brute-force protection, remember-me
 - 04-02: Token refresh and logout endpoints with rotation, reuse detection, graceful revocation
 
-**Phase 5 (Password Reset) In Progress:**
-- 05-01: Password reset schema & DTOs (Prisma fields, validation DTOs, custom exception) - COMPLETE
+**Phase 5 (Password Reset) Complete:**
+Three-step password reset flow with anti-enumeration and session security:
+- 05-01: Password reset schema & DTOs (Prisma fields, validation DTOs, custom exception)
+- 05-02: Password reset service & endpoints (timing-safe anti-enumeration, session invalidation, auto-login)
+
+**Next:** Phase 6 (Testing) - End-to-end auth flow tests
